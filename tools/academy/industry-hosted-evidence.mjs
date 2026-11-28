@@ -6,6 +6,7 @@ const check=(ok,label)=>{if(!ok)throw Error(label)};
 export function verifyTeamReport(response,fixture,courseTitle,learnerCompleted){
  check(response?.status===200,'Team request failed');
  const data=response.data;
+ check(sameKeys(data,['has_more','members','page']),'Unexpected team response fields (privacy gate)');
  check(data?.page===0&&data.has_more===false&&Array.isArray(data.members)&&data.members.length===3,'Exact unpaginated synthetic team required');
  check(Number.isInteger(learnerCompleted)&&learnerCompleted>=1&&learnerCompleted<=32,'Invalid learner completion evidence');
  const expected=new Map([['owner','owner'],['gm','gm'],['learner','manager']].map(([key,role])=>[fixture[key].user_id,{key,role}]));
@@ -25,8 +26,8 @@ export function verifyTeamReport(response,fixture,courseTitle,learnerCompleted){
  return true;
 }
 export function verifyMediaDenial(list,play){
- const forbidden=status=>status===401||status===403||status===404;
- check(forbidden(list?.status)||(list?.status===200&&Array.isArray(list.data?.modules)&&list.data.modules.length===0&&Object.keys(list.data).length===1),'Unauthorized media metadata exposed');
- check(forbidden(play?.status)&&!play?.data?.url,'Unauthorized signed playback exposed');
+ const denied=r=>[401,403,404].includes(r?.status)&&(r.data===null||(!!r.data&&typeof r.data==='object'&&!Array.isArray(r.data)&&Object.entries(r.data).every(([k,v])=>['error','code','message','statusCode'].includes(k)&&(['string','number'].includes(typeof v))&&!/https?:\/\/|[?&]token=/i.test(String(v)))));
+ check(denied(list)||(list?.status===200&&Array.isArray(list.data?.modules)&&list.data.modules.length===0&&Object.keys(list.data).length===1),'Unauthorized media metadata exposed');
+ check(denied(play),'Unauthorized signed playback exposed');
  return true;
 }
