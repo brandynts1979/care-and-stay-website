@@ -12,7 +12,7 @@ function report(){
 }
 test('real shared report aggregator matches exact three-member fixture',()=>assert.equal(verifyTeamReport(report(),fixture,'Industry Academy',1),true));
 test('reject extra member, duplicates, wrong role, inactive member and pagination',()=>{
- for(const mutate of [x=>x.data.members.push(x.data.members[0]),x=>x.data.members[1]=x.data.members[0],x=>x.data.members[1].role='owner',x=>x.data.members[2].active=false,x=>x.data.has_more=true,x=>x.status=500]){
+ for(const mutate of [x=>x.data.members.push(x.data.members[0]),x=>x.data.members[1]=x.data.members[0],x=>x.data.members[1].role='owner',x=>x.data.members[2].active=false,x=>x.data.has_more=true,x=>x.data.private='leaked',x=>x.status=500]){
   const r=report();mutate(r);assert.throws(()=>verifyTeamReport(r,fixture,'Industry Academy',1));
  }
 });
@@ -25,6 +25,6 @@ test('accept the real empty media-list contract and explicit denial, never signe
  const denied={status:403,data:{error:'Unavailable'}};
  assert.equal(verifyMediaDenial({status:200,data:{modules:[]}},denied),true);
  assert.equal(verifyMediaDenial(denied,denied),true);
- for(const list of [{status:200,data:{modules:[{module_id:'foreign'}]}},{status:200,data:{modules:[],url:'private'}},{status:500,data:null}])assert.throws(()=>verifyMediaDenial(list,denied));
- for(const play of [{status:200,data:{url:'private'}},{status:403,data:{url:'private'}},{status:500,data:null}])assert.throws(()=>verifyMediaDenial(denied,play));
+ for(const list of [{status:200,data:{modules:[{module_id:'foreign'}]}},{status:200,data:{modules:[],url:'private'}},{status:403,data:{modules:[{module_id:'foreign'}]}},{status:403,data:{error:'https://example.invalid/?token=private'}},{status:500,data:null}])assert.throws(()=>verifyMediaDenial(list,denied));
+ for(const play of [{status:200,data:{url:'private'}},{status:403,data:{url:'private'}},{status:403,data:{error:'https://example.invalid/?token=private'}},{status:500,data:null}])assert.throws(()=>verifyMediaDenial(denied,play));
 });
