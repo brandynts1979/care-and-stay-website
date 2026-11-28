@@ -4,6 +4,7 @@ import {readFileSync,statSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {pathToFileURL} from 'node:url';
 import {STAGING,PREVIEW,ROLES,validateFixture,exactEnrollment} from './industry-hosted-config.mjs';
+import {verifyTeamReport,verifyMediaDenial} from './industry-hosted-evidence.mjs';
 let checkpoint='preflight';
 const timeout=20000;
 const safe=(ok,label)=>{if(!ok)throw Error(label)};
@@ -153,7 +154,7 @@ async function run(fixture,pathway,withMedia){
  const privateText=marker+' private reflection';
  const sharedText=marker+' shared practice';
  const worksheetText=marker+' private worksheet';
- let templateId;
+ let templateId,learnerCompleted;
  try{
   // Exercise learner first; owner/GM and outsider then prove separation.
   for(const role of ['learner','owner','gm','outsider']){
@@ -165,14 +166,16 @@ async function run(fixture,pathway,withMedia){
      safe((await rows(page,'academy_courses',['id'],{id:pathway.courseId})).length===0,'Outsider course exposed');
      safe((await rows(page,'academy_private_reflections',['enrollment_id'],{enrollment_id:fixture.learner.enrollment_id})).length===0,'Outsider reflection exposed');
      safe((await rows(page,'academy_worksheet_responses',['enrollment_id'],{enrollment_id:fixture.learner.enrollment_id})).length===0,'Outsider worksheet exposed');
+     const teamDenied=await api(page,'manager',{action:'list_members',location_id:fixture.location_id,page:0});safe(teamDenied.status===403,'Outsider team report not denied');
      const denied=await api(page,'worksheet-denial',{p_enrollment:fixture.learner.enrollment_id,p_template:templateId,p_answers:{'1':'denied'}});
      safe(denied.status===401||denied.status===403,'Unauthorized worksheet write not denied');
-     if(withMedia){const m=await api(page,'manager',{action:'list_module_media',enrollment_id:fixture.learner.enrollment_id});safe(m.status===403||m.status===404,'Unauthorized media list not denied');const deniedPlay=await api(page,'manager',{action:'play_module_media',enrollment_id:fixture.learner.enrollment_id,module_id:pathway.firstModuleId});safe(deniedPlay.status===403||deniedPlay.status===404,'Unauthorized signed playback not denied');}
+     if(withMedia){const m=await api(page,'manager',{action:'list_module_media',enrollment_id:fixture.learner.enrollment_id});const deniedPlay=await api(page,'manager',{action:'play_module_media',enrollment_id:fixture.learner.enrollment_id,module_id:pathway.firstModuleId});verifyMediaDenial(m,deniedPlay);}
     }else{
      checkpoint=pathway.key+' '+role+' exact course';
-     await openCourse(page,pathway,fixture);
+     const courseTitle=await openCourse(page,pathway,fixture);
      if(role==='learner'){
       checkpoint=pathway.key+' learner activities and persistence';
+      const teamDenied=await api(page,'manager',{action:'list_members',location_id:fixture.location_id,page:0});safe(teamDenied.status===403,'Learner team report not denied');
       await goalAndLesson(page,pathway);
       const en=fixture.learner.enrollment_id,lesson=pathway.practiceLessonId;
       const filters={enrollment_id:en,lesson_id:lesson};
@@ -203,11 +206,15 @@ async function run(fixture,pathway,withMedia){
       safe(await page.getByLabel('My real-world practice and what I learned',{exact:true}).inputValue()===sharedText,'Submission not restored');
       safe(await page.locator('#lessonDetail .academy-question').filter({has:page.getByRole('heading',{name:templates[0].title,exact:true})}).locator('textarea').first().inputValue()===worksheetText,'Worksheet not restored');
       safe(await page.getByRole('button',{name:'Completed ✓',exact:true}).count()===1,'Completion not restored');
+      learnerCompleted=(await rows(page,'academy_lesson_progress',['lesson_id'],{enrollment_id:en})).length;
+      safe(Number(await page.getByRole('progressbar',{name:'Course progress'}).getAttribute('aria-valuenow'))===learnerCompleted,'Learner progress summary does not match persisted records');
       if(withMedia){checkpoint=pathway.key+' eight signed videos';await playback(page,fixture,pathway);}
      }else{
       checkpoint=pathway.key+' '+role+' team and confidentiality';
       await page.getByRole('button',{name:'View team',exact:true}).click();
       await page.getByRole('heading',{name:'Team learning progress',exact:true}).waitFor();
+      const report=await api(page,'manager',{action:'list_members',location_id:fixture.location_id,page:0});
+      verifyTeamReport(report,fixture,courseTitle,learnerCompleted);
       const f={enrollment_id:fixture.learner.enrollment_id};
       safe((await rows(page,'academy_private_reflections',['enrollment_id'],f)).length===0,'Manager reflection access');
       safe((await rows(page,'academy_worksheet_responses',['enrollment_id'],f)).length===0,'Manager worksheet access');
