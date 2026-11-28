@@ -203,6 +203,7 @@ Deno.serve(async(req:Request)=>{
     }
     const reservation=unwrap(await admin.rpc("academy_reserve_checkout",{p_location:id,p_owner:user.id,p_email:user.email!,p_price:price})) as any;
     if(reservation?.result==="forbidden")fail(403,"Active billing owner required");
+    if(reservation?.result==="bundle_not_ready")fail(503,"QSR sandbox fulfillment routes or Academy course grant are not ready");
     if(reservation?.result!=="reserved")fail(409,"Existing or unresolved subscription; use billing portal or contact support");
     const attempt=reservation.attempt;
     let session:Stripe.Checkout.Session;
