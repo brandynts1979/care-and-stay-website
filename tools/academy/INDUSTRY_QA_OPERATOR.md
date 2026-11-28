@@ -16,7 +16,7 @@ The private JSON file contains revision `industry-hosted-v1`, staging `https://d
 
 ## Execution
 
-Use the same pinned Playwright Core/Chromium runtime as Sales 360/QSR. Copy only the exact reviewed runner and configuration into a private operator-approved runtime location (or include them in the coordinated worker image candidate). Do not deploy independently.
+Use the same pinned Playwright Core/Chromium runtime as Sales 360/QSR. Copy only the exact reviewed runner, configuration and evidence-check module into a private operator-approved runtime location (or include them in the coordinated worker image candidate). Do not deploy independently.
 
     node industry-hosted-acceptance.mjs runner-check
 
@@ -32,3 +32,5 @@ Report only PASS lines and sanitized checkpoint failures; do not share response 
 ## Evidence status
 
 Exact five-course configuration and four fixture contract test groups verified using independent V8 execution with PostgreSQL SHA-256 adapter; native Node/Playwright and real authenticated industry browser runs remain pending. Two lesson configurations corrected against actual staged worksheet rows. Shared worker execution remains gated by Sales 360 protected preflight and master coordination.
+
+The browser runner imports `industry-hosted-evidence.mjs`; preserve all three exact module files together. It checks team response shape, exact members and course, learner progress readback and private fields; a 200 empty media list is a valid non-disclosing denial, whereas signed playback must be denied. No authorization or fixture change is implied by this handoff.
