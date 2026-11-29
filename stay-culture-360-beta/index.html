@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
-  <title>Stay Culture 360 Beta | Care & Stay</title>
+  <title>Organizational Stay Culture 360 | Care &amp; Stay</title>
   
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
@@ -312,24 +312,28 @@ body.print-executive-report.print-ai-executive-report
       line-height: 1.35 !important;
     }
   }
-  </style>
+  
+/* Presentation-only styling; preserve authentication, reporting and print rules. */
+@media screen {
+ body{background:#f6f7f3;color:#334d48;padding:0 20px 64px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+ .stay-workspace-nav{max-width:1160px;margin:0 auto;padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid #dce4de}
+ .stay-workspace-nav a{color:#174f4c;text-decoration:none;font-weight:650}.stay-brand{font-size:1.4rem;letter-spacing:-.04em}.stay-brand em{color:#a77d40;font-style:normal}.stay-nav-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.9rem}
+ main{box-sizing:border-box;max-width:1160px;padding:36px;margin:28px auto 20px;border:1px solid #dce4de;border-radius:18px;box-shadow:0 6px 22px rgba(29,66,56,.05)}
+ main h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:8px 0 14px;letter-spacing:-.035em}main p{max-width:780px;margin:10px 0}.stay-overline{color:#977548;font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase}.status{background:#edf4f0;border:1px solid #d7e5dc;padding:12px 16px;color:#315f55}
+ #participant-login,#stay-assessment,#stay-employer-dashboard{box-sizing:border-box;background:#fff;border:1px solid #dce4de!important;border-radius:16px!important;box-shadow:0 6px 22px rgba(29,66,56,.04);padding:28px!important}#participant-login{max-width:650px!important}#stay-assessment,#stay-employer-dashboard{max-width:1160px!important}
+ h2,h3{color:#174f4c}button{font:inherit;font-weight:600;border:1px solid #174f4c;border-radius:7px;background:#174f4c;color:white;padding:9px 15px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}input:not([type=radio]):not([type=checkbox]),select,textarea{font:inherit;border:1px solid #aebfb3;border-radius:7px;max-width:100%;box-sizing:border-box}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a77d40;outline-offset:2px}
+ @media(max-width:650px){body{padding:0 12px 36px}main,#participant-login,#stay-assessment,#stay-employer-dashboard{padding:19px!important}.stay-nav-links{gap:12px}}
+}
+@media print{.stay-workspace-nav{display:none!important}}
+</style>
 </head>
 <body>
+  <header class="stay-workspace-nav"><a class="stay-brand" href="/">Care <em>&amp;</em> Stay</a><nav class="stay-nav-links" aria-label="Workspace navigation"><a href="/qsr-partner/">QSR partner workspace</a><a href="/client-portal/">Client portal</a></nav></header>
   <main>
+    <p class="stay-overline">Organizational insight · Culture &amp; retention</p>
     <h1>Stay Culture 360</h1>
-    <h2>Beta Assessment</h2>
-    <p>
-      Welcome to the next generation of
-      Stay Culture 360 by Care & Stay.
-    </p>
-    <div class="status">
-      Development environment established.
-      Supabase integration coming next.
-    </div>
-    <p>
-      This beta version is for testing only.
-      Please do not enter real employee information.
-    </p>
+    <p>Discover what helps people thrive and choose to stay. Explore workplace strengths, employee and leadership perspectives, and practical opportunities for growth.</p>
+    <div class="status"><strong>Guided demonstration &amp; early access</strong> · Use fictional information only. Customer enrollment and bundled billing are not yet enabled.</div>
   </main>
   
 <script>
@@ -348,8 +352,8 @@ body.print-executive-report.print-ai-executive-report
 </script>
 
 <section id="participant-login" style="max-width:420px;margin:30px auto;padding:20px;border:1px solid #ddd;border-radius:10px;">
-  <h2>Participant Sign In</h2>
-  <p>Beta testing only. Do not enter real employee information.</p>
+  <h2>Secure workspace sign-in</h2>
+  <p>Use your existing assessment account. Demonstrations must use fictional employee information.</p>
 
   <form id="stay-login-form">
     <label for="stay-email">Email</label>
@@ -512,7 +516,7 @@ document.getElementById("stay-view-ai-report-button").disabled = false;
   style="max-width:760px;margin:30px auto;padding:20px;">
 
   <h2>Stay Culture 360 Assessment</h2>
-  <p>Beta testing with fictional data only.</p>
+  <p>Demonstration assessments: use fictional information only.</p>
 
   <p id="stay-progress">Loading questions...</p>
   <div id="stay-questions"></div>
