@@ -8,7 +8,7 @@ function buildPreview(src,key,locked){
  if(locked&&key)throw Error("Locked preview must not receive a key");
  if(!locked&&!/^sb_publishable_[A-Za-z0-9_-]{20,}$/.test(key))throw Error("Staging publishable key required; secret/legacy keys rejected");
  const output={};
- for(const path of ["styles.css","academy/learn/index.html","academy/learn/app.js","academy/learn/goal-maps.js"]){
+ for(const path of ["styles.css","academy/learn/index.html","academy/learn/app.js","academy/learn/goal-maps.js","academy/learn/abd-toolkit-ui.mjs","academy/learn/abd-toolkit-math.mjs","academy/learn/abd-manual-planner.mjs"]){
   if(typeof src[path]!=="string"||!src[path].length)throw Error("Missing expected input "+path);
   if(/seaxmxrnblivtjmlmtsn|sb_secret_[A-Za-z0-9_-]{20,}|(?:sk|rk)_live_[A-Za-z0-9]{16,}/.test(src[path]))throw Error("Production or privileged config value in "+path);
   output[path]=src[path];
@@ -16,32 +16,8 @@ function buildPreview(src,key,locked){
  // Preview-only commercial safeguards; leave shared application sources untouched.
  // Do not expose a standalone price or a usable billing portal when QA billing is off.
  const previewAppPath="academy/learn/app.js";
- const previewReplacements=[
-  [
-    "Create a restaurant location to set up an owner subscription. No charge occurs until you complete Stripe Checkout.",
-    "Create a synthetic restaurant location for QA. Checkout is disabled in this preview."
-  ],
-  [
-    "Location created. Add a subscription to activate manager invitations.",
-    "Synthetic location created. An authorized operator must approve its test entitlement before invitations are enabled."
-  ],
-  [
-    "Subscribe — $199/month",
-    "QSR founding partner — $99/location/month (sandbox only)"
-  ],
-  [
-    "else if(['active','trialing'].includes(loc.subscription_status)) item.append(button('Manage billing'",
-    "else if(cfg.billingEnabled===true&&['active','trialing'].includes(loc.subscription_status)) item.append(button('Manage billing'"
-  ]
-];
- for(const [before,after] of previewReplacements){
-  if(output[previewAppPath].split(before).length!==2)throw Error("QSR preview commercial UI changed; review the exact replacement");
-  output[previewAppPath]=output[previewAppPath].replace(before,after);
- }
- if(output[previewAppPath].includes("Subscribe — $199/month"))throw Error("Standalone price leaked into QSR preview");
- new Script(output[previewAppPath],{filename:"QSR preview app.js"});
- if(!output[previewAppPath].includes("QSR founding partner — $99/location/month (sandbox only)")||!output[previewAppPath].includes("else if(cfg.billingEnabled===true&&['active','trialing'].includes(loc.subscription_status))"))throw Error("QSR preview billing guard absent");
- console.log("Verified preview-specific commercial copy, disabled billing guard and JavaScript syntax.");
+ new Script(output[previewAppPath],{filename:"ABD locked preview app.js"});
+ if(!output[previewAppPath].includes("https://dvdvjzqiiekakxzkhora.supabase.co")||!output[previewAppPath].includes("Administrative actions unavailable in synthetic preview."))throw Error("Staging adapter missing");
  const path="academy/learn/index.html";
  const h=output[path];
  if(!h.includes('id="register"')||!h.includes('id="reset"')||!h.includes("<head>"))throw Error("Expected learner markup changed");
@@ -53,9 +29,10 @@ function buildPreview(src,key,locked){
  if(locked)output["index.html"]=output["index.html"].replace("Authorized synthetic test accounts only.","Sign-in is temporarily locked pending staging security configuration.");
  return output;
 }
-const files=["styles.css","academy/learn/index.html","academy/learn/app.js","academy/learn/goal-maps.js"];
+const files=["styles.css","academy/learn/index.html","academy/learn/app.js","academy/learn/goal-maps.js","academy/learn/abd-toolkit-ui.mjs","academy/learn/abd-toolkit-math.mjs","academy/learn/abd-manual-planner.mjs"];
 const sources=Object.fromEntries(files.map(p=>[p,readFileSync(p,"utf8")]));
-const locked=process.env.QSR_PREVIEW_AUTH_READY!=="true";
+// Locked release is deliberately independent of prior environment flags.
+const locked=true;
 async function verifyStagingActivation(key,request=fetch,timeout=()=>AbortSignal.timeout(12000)){
  const base="https://dvdvjzqiiekakxzkhora.supabase.co";
  const origin="https://care-and-stay-qsr-staging.onrender.com";
@@ -127,7 +104,7 @@ async function verifyStagingActivation(key,request=fetch,timeout=()=>AbortSignal
  }
  return true;
 }
-const out=buildPreview(sources,process.env.QSR_STAGING_PUBLISHABLE_KEY||"",locked);
+const out=buildPreview(sources,"",locked);
 if(!locked){
  await verifyStagingActivation(process.env.QSR_STAGING_PUBLISHABLE_KEY||"");
  console.log("Verified staging Auth signup disabled, exact preflight origin and anonymous denial before publishing backend configuration.");

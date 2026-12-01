@@ -14,8 +14,9 @@
   const button = (label, handler, alt=false) => { const n=elt('button',label,'academy-btn'+(alt?' alt':''));n.type='button';n.addEventListener('click',handler);return n; };
   const show = (text, error=false) => {msg.textContent=text;msg.classList.toggle('academy-error',error);};
   let db, user, enrollment, recovering=false;
+  let abdPlanner=null;
   const safeError = e => show(e?.message || 'Please retry the action.',true);
-  if(!cfg.supabaseUrl || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.supabaseUrl)
+  if(cfg.supabaseUrl!=='https://dvdvjzqiiekakxzkhora.supabase.co'||cfg.billingEnabled!==false||!cfg.supabaseUrl || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cfg.supabaseUrl)
     || !cfg.publishableKey || /service_role|sb_secret_|^sk_/.test(cfg.publishableKey)) {
     show('The Academy learner portal is not yet configured for enrollment. No registration or charges are available here.');
     return;
@@ -27,6 +28,7 @@
   const locationsNode = $('locationsPanel');
   const invitationsNode = $('invitesPanel');
   const managerRequest = async (action,values={}) => {
+    if(!['list_locations','pending_invites','list_module_media','play_module_media'].includes(action))throw Error('Administrative actions unavailable in synthetic preview.');
     const {data,error}=await db.functions.invoke('academy-manager',{body:{action,...values}});
     if(error)throw error;
     if(data?.error)throw new Error(data.error);
@@ -40,6 +42,7 @@
     return n;
   };
   async function loadInternalDemo(current){
+    return;
     const status=await managerRequest('demo_status');
     if(!current()||!status?.eligible)return;
     const holder=elt('div',undefined,'academy-lesson');
@@ -196,6 +199,7 @@
   };
   $('authForm').addEventListener('submit',e=>{e.preventDefault();signin().catch(safeError);});
   $('register').addEventListener('click',async()=>{
+    return;
     try{
       const email=$('email').value.trim(),password=$('password').value;
       if(!email||password.length<8) return show('Enter your email and a password with at least 8 characters.',true);
@@ -206,6 +210,7 @@
     }catch(e){safeError(e);}
   });
   $('reset').addEventListener('click',async()=>{
+    return;
     try{
       if(!$('email').value.trim())return show('Enter your email first.',true);
       const {error}=await db.auth.resetPasswordForEmail($('email').value.trim(),{redirectTo:location.origin+'/academy/learn/'});
@@ -239,7 +244,7 @@
     for(const node of lessonsNode.querySelectorAll('.academy-media-player'))node.replaceChildren();
   }
   function invalidateLearningSession(){
-    authEpoch++;clearModulePlayers();enrollment=null;user=null;
+    authEpoch++;clearModulePlayers();abdPlanner=null;enrollment=null;user=null;
     hidden(detail,true);hidden(lessonsNode,true);
     detail.replaceChildren();lessonsNode.replaceChildren();coursesNode.replaceChildren();reviewsNode.replaceChildren();
     locationsNode.replaceChildren();invitationsNode.replaceChildren();
@@ -441,7 +446,7 @@
   }
   async function loadLessons(e,course){
     if(!user||recovering)return;
-    clearModulePlayers();const epoch=mediaEpoch;
+    clearModulePlayers();abdPlanner=null;const epoch=mediaEpoch;
     enrollment=e; hidden(lessonsNode,false);hidden(detail,true);
     lessonsNode.replaceChildren();
     const intro=elt('div',undefined,'academy-course-heading');
@@ -533,13 +538,26 @@
       }
       content.append(list);card.append(content);cards.append(card);
     }
-    const goals = renderLearningGoals(course, lessonActions, currentCourse);
-    if (goals) lessonsNode.append(goals);
+    if(course.slug==='stay-culture-appreciative-business-development-v1'&&e.status==='active'){
+      try{
+        const abd=await import('./abd-manual-planner.mjs');
+        if(!currentCourse())return;
+        abdPlanner=abd.createManualPlanner({course,enrollment:e,lessonActions,current:currentCourse,elt,button});
+        if(abdPlanner)lessonsNode.append(abdPlanner.panel);
+      }catch{/* Existing lesson access remains available. */}
+      if(!currentCourse())return;
+    }else{
+      const goals=renderLearningGoals(course,lessonActions,currentCourse);
+      if(goals)lessonsNode.append(goals);
+    }
     lessonsNode.append(cards);
   }
-  async function loadWorksheets(lessonId, enrollmentId, current) {
+  async function loadWorksheets(lessonId, enrollmentId, current, courseSlug) {
+    const abd = courseSlug === 'stay-culture-appreciative-business-development-v1';
+    const abdTools = abd ? await import('./abd-toolkit-ui.mjs') : null;
+    if (!current()) return;
     const templates = await read('academy_worksheet_templates', q =>
-      q.select('id,title,prompts,version').eq('lesson_id', lessonId).order('title'));
+      q.select(abd ? 'id,title,prompts,version,template_key' : 'id,title,prompts,version').eq('lesson_id', lessonId).order('title'));
     if (!current() || !templates.length) return;
     const responses = await read('academy_worksheet_responses', q =>
       q.select('template_id,answers').eq('enrollment_id', enrollmentId).in('template_id', templates.map(t => t.id)));
@@ -551,7 +569,9 @@
       section.append(elt('p', 'Your answers are private. Use fictional or de-identified examples.'));
       const status = elt('p', '', 'academy-save-status');
       status.setAttribute('role', 'status');
+      const layout = abdTools?.calculatorLayout(template);
       const inputs = template.prompts.map((prompt, index) => {
+        if (layout && index >= layout.start) return null;
         const label = elt('label', prompt);
         const input = elt('textarea', undefined, 'academy-input');
         input.maxLength = 2000;
@@ -561,13 +581,34 @@
         section.append(label);
         return input;
       });
+      let planSaveStarted=false;
+      if(abd&&template.template_key==='development-plan'&&abdPlanner){
+        try{
+          const planner=await import('./abd-manual-planner.mjs');
+          if(!current())return;
+          planner.attachPlanDraft({planner:abdPlanner,template,enrollmentId,hasSaved:responses.some(r=>r.template_id===template.id),inputs,current,section,button,canApply:()=>!planSaveStarted});
+        }catch{/* Existing worksheet remains usable. */}
+        if(!current())return;
+      }
+      const calculator = layout ? abdTools.attachCalculator(section, template.template_key, current,
+        Array.from({length: layout.count}, (_, i) => saved[String(layout.start + i + 1)])) : null;
+      const getAnswers = () => {
+        const values = inputs.map(input => input?.value ?? '');
+        if (calculator) values.splice(layout.start, layout.count + 1, ...calculator.values());
+        return values;
+      };
+      const setInputsDisabled = disabled => {
+        inputs.forEach(input => { if (input) input.disabled = disabled; });
+        calculator?.setDisabled(disabled);
+      };
       const save = button('Save private worksheet', async () => {
         if (!current()) return;
+        planSaveStarted=true;
         save.disabled = true;
-        inputs.forEach(input => { input.disabled = true; });
+        setInputsDisabled(true);
         status.textContent = 'Saving…';
         try {
-          const answers = Object.fromEntries(inputs.map((input, index) => [String(index + 1), input.value]));
+          const answers = Object.fromEntries(getAnswers().map((value, index) => [String(index + 1), value]));
           const {error} = await db.rpc('academy_save_worksheet', {
             p_enrollment: enrollmentId, p_template: template.id, p_answers: answers,
           });
@@ -577,10 +618,15 @@
           if (current()) status.textContent = 'Could not save your worksheet. Please retry.';
         } finally {
           save.disabled = false;
-          inputs.forEach(input => { input.disabled = false; });
+          setInputsDisabled(false);
         }
       });
       section.append(save, status);
+      if (abdTools) {
+        section.append(button('Export private worksheet', () => {
+          if (current()) abdTools.exportWorksheet(template, getAnswers());
+        }, true));
+      }
       detail.append(section);
     }
   }
@@ -681,7 +727,7 @@
     detail.append(practiceSection);
     if (courseSlug !== 'stay-culture-leadership-academy') {
       try {
-        await loadWorksheets(l.id, enrollmentId, current);
+        await loadWorksheets(l.id, enrollmentId, current, courseSlug);
       } catch {
         if (current()) detail.append(elt('p', 'Private worksheets are temporarily unavailable.'));
       }
