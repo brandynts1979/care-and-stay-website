@@ -109,6 +109,16 @@ if(!locked){
  await verifyStagingActivation(process.env.QSR_STAGING_PUBLISHABLE_KEY||"");
  console.log("Verified staging Auth signup disabled, exact preflight origin and anonymous denial before publishing backend configuration.");
 }
+// Verify actual previously deployed locked asset bytes through the existing networked build environment.
+for(const [path,expected] of Object.entries(out)){
+ const route=path==="index.html"?"/":path==="academy/learn/index.html"?"/academy/learn/":"/"+path;
+ const response=await fetch("https://care-and-stay-qsr-staging.onrender.com"+route+"?verify=31fa981",{redirect:"error",signal:AbortSignal.timeout(12000),headers:{"Cache-Control":"no-cache"}});
+ if(!response.ok)throw Error("Hosted asset unavailable: "+path+" HTTP "+response.status);
+ const actual=Buffer.from(await response.arrayBuffer());
+ const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
+ if(digest(actual)!==digest(Buffer.from(expected)))throw Error("Hosted asset integrity mismatch: "+path);
+ console.log("Hosted locked asset verified: "+path+" HTTP "+response.status+" SHA256 "+digest(actual));
+}
 const root=".qsr-preview-dist";
 if(existsSync(root))throw Error("Refusing to overwrite an existing output directory; use a clean checkout");
 for(const [p,content] of Object.entries(out)){const target=join(root,p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,content,{flag:"wx"});}
