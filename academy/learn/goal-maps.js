@@ -87,4 +87,52 @@ window.ACADEMY_GOAL_MAPS = {
       {"label":"Growth and sustainable leadership","lessons":["d919eca8-1cb9-8e53-aa5e-075333e74df8","10613b17-8cd1-878d-a415-6760da84e595","0533c44a-4b7b-8f4f-b977-21b3372005cb"]},
     ],
   },
+  "5fe8a9ca-0b3f-8f60-bb9f-6dd52bb46187": {
+    slug: "stay-culture-leadership-academy-education-v2",
+    goals: [
+      {"label":"Authenticity and self-awareness","lessons":["e84b7cdf-8708-8df7-aa85-96c78b247fd5","7b38f2e9-b753-828c-b85d-001a9ca5c04d","fcd36f35-b340-8930-a003-9a483564dd74"]},
+      {"label":"Trust and psychological safety","lessons":["8f3f54c7-ce5d-8480-a091-2260c32a12db","5ddf8929-c7f0-8192-a8de-ef678824aa94","e5407af8-2e68-8659-a5b5-592d45091fcd"]},
+      {"label":"Listening and coaching","lessons":["bc360f3c-7340-83c2-9496-2245d865ac81","591a7bf3-1f44-83ad-8b78-4161770daedc","cb44d07e-2c04-8d6e-9fc4-af38b40731c2"]},
+      {"label":"Appreciation and strengths","lessons":["a131919e-28a6-808d-89ed-c0b07fbe4b35","c66362b6-7f35-8863-80ee-ad0f43dadd35","74f9436a-93c1-880d-8e39-47e5fa058db1"]},
+      {"label":"Purpose and direction","lessons":["3d563263-1af0-8c67-8001-fea5a88f53cf","17b1d385-1720-8a5b-9c79-b624087b20de","683f073c-47ba-8015-97c9-190eb6a86e77"]},
+      {"label":"Accountability and constructive conflict","lessons":["67a04a89-119e-81a8-9ff7-42ebcbad3305","196e3710-ab15-8592-97c3-c413bb44b03e","aafd6273-2750-85e1-a16a-16fe71267074"]},
+      {"label":"Growth and sustainable leadership","lessons":["e911fc29-a25d-87d8-ae48-7b8fdfa8ed71","d3734236-9dcb-8eaf-b054-bd7c646b0f4c","b42376be-1607-81c0-9077-ab1eace3d129"]},
+    ],
+  },
+  "75adf7cc-e088-80fb-9cfe-07548ec18a6e": {
+    slug: "stay-culture-leadership-academy-general-leadership-v2",
+    goals: [
+      {"label":"Authenticity and self-awareness","lessons":["629c530e-11cd-8ad9-9741-b77f8a932e94","95fcb60a-cfc7-8537-9f72-db81846e0d36","23e97090-5df4-8e7a-851d-f722ff2a6473"]},
+      {"label":"Trust and psychological safety","lessons":["df6ffe97-25b3-8392-b192-4f5fd72d719e","33c15228-b9bc-84fd-88d9-aa8255b33cba","a21ce2ad-9b7d-87c1-ba9c-0e69046514f3"]},
+      {"label":"Listening and coaching","lessons":["309fa3bc-66cf-8645-9e9c-2030f6e47cad","ba1f3bc7-4ebb-839b-9efb-b3e96536376b","0aca0eff-b7ef-8989-9123-01058a0edb8c"]},
+      {"label":"Appreciation and strengths","lessons":["5dc35625-05fe-8919-af7b-5ade522fc9c2","34262c80-36d3-8d76-8ed7-dd893fb5b45f","bef03fa0-ad28-8df8-8ff1-e93b024a4be1"]},
+      {"label":"Purpose and direction","lessons":["6174a930-4b32-8365-97e4-6dd793b78ce1","5f0aa4fe-3739-80fc-9e40-349b410e7978","49fb8446-ba98-8963-a5af-723336a95393"]},
+      {"label":"Accountability and constructive conflict","lessons":["a73b4294-3ce5-8438-a087-672adf8b9cc7","3f21b54c-75d4-8a8c-8ed2-92259ddceecb","bcf24310-5539-8c7a-b225-3c36776acf1c"]},
+      {"label":"Growth and sustainable leadership","lessons":["e3a13c6b-c8bd-81db-88fc-f8a811988130","50df956d-e06a-8dd3-b97a-9fa902e5cc13","f86d35a0-42a5-81b7-8994-694d2f3e0710"]},
+    ],
+  },
+  "b30376f1-62e2-806f-bb70-7b6928c13ec0": {
+    slug: "stay-culture-leadership-academy-hospitals-health-systems-v2",
+    goals: [
+      {"label":"Authenticity and self-awareness","lessons":["87122a0c-9848-8777-859f-c4c89387c831","9a45d820-c249-8689-bebb-271dd9cbfaab","2263f84d-aec4-8df3-bdfa-96fc5f83e4ff"]},
+      {"label":"Trust and psychological safety","lessons":["5a4b4ce9-3a24-8774-9600-71ed085b216f","2707e2c1-7b5a-8450-b7a9-1b1a7517cc32","84fca442-a10c-8633-a03f-2027157a7798"]},
+      {"label":"Listening and coaching","lessons":["4ffceb1b-d61f-88d1-91b8-b7d9f5b65413","9aa4ffb8-5c28-8247-b3b7-256d4b82f92b","5482a518-606b-878c-b874-89d6f74b8db1"]},
+      {"label":"Appreciation and strengths","lessons":["a9d8a489-ff7f-842a-b718-270155594659","0dddeaf7-de4b-89d6-a3f0-fbb2be4fefd3","a344ca15-2f05-89e5-8bcc-5c3e5872685c"]},
+      {"label":"Purpose and direction","lessons":["46de18b8-a8ff-85ec-a864-e19d34e0551d","f93b0f11-7ab0-8324-be58-6c6b39c84ae5","4f6998ac-5656-8bbb-a918-6b8866537bbb"]},
+      {"label":"Accountability and constructive conflict","lessons":["83ae9fde-a818-87f1-804d-38b102ac259f","08ff90d5-3511-8966-b8c0-80e3f98665cd","859c7e59-2eff-857c-b8a8-9262acfc54a6"]},
+      {"label":"Growth and sustainable leadership","lessons":["b082abb9-b835-8a84-8551-4d417d36448b","74d2d361-30ca-8915-ab33-ee8ea893bf88","c50644a6-be7f-8574-add3-520678a82761"]},
+    ],
+  },
+  "659a9c46-bb40-81de-bc0c-bf4c4097d988": {
+    slug: "stay-culture-leadership-academy-nonprofit-faith-based-v2",
+    goals: [
+      {"label":"Authenticity and self-awareness","lessons":["c65822a1-3075-85f2-8b06-f0a25b3c5e2b","107d4eef-94b0-85d9-b3ea-945e79206d08","82e95d77-fd91-8bd9-a90c-e9984e7ab85c"]},
+      {"label":"Trust and psychological safety","lessons":["145c8bb1-8e00-8636-96a9-ee2b30c9f92c","e9648fe8-1699-85e4-971c-8741f6818e94","901f70cd-cb73-8a5c-8a05-7abfdce3faf1"]},
+      {"label":"Listening and coaching","lessons":["897c386d-129d-8b71-9025-3b2b23440732","4a212ca1-7138-83fc-8b23-721a14c46169","28fd1aaa-868b-8c0c-8530-e65770e8dcfd"]},
+      {"label":"Appreciation and strengths","lessons":["02ab8c73-a7b8-8c69-9b2b-4235eb093fd9","dcf460b0-5430-8f56-ab96-c9cbe915e43e","832b9f5c-9e2d-8ee6-8911-09fcbea7c5fa"]},
+      {"label":"Purpose and direction","lessons":["43f98025-3abf-844e-93de-2e26fdb8f81d","6f625112-8b17-88d8-8fcd-b4e67c4a1342","7d744ece-2094-87bf-8bd1-74a302a07dc0"]},
+      {"label":"Accountability and constructive conflict","lessons":["be93168a-5195-8e3f-899a-77c7bcb023b5","4b73e929-e152-8c0c-ac08-1696917659ad","9c499bc4-c9c1-8783-b01f-53f7698beb9d"]},
+      {"label":"Growth and sustainable leadership","lessons":["ee4a9b33-cbb5-8e10-b5e6-16a514ee3494","78b8dc4e-8f94-843c-ac21-f57bc557eec1","e3aaacd5-0514-8005-92db-e3f16d7f708a"]},
+    ],
+  },
 };
