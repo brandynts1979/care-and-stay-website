@@ -113,11 +113,12 @@ if(!locked){
 }
 // Activation checks exact locked baseline; relock deliberately does not depend on
 // an active config or reachable prior site. This is a fail-closed rollback build.
-if(mode!=="locked"){
+if(mode!=="locked"||process.env.SPORTS_PREVIEW_VERIFY_RELOCK==="true"){
  for(const [path,expected] of Object.entries(lockedOut)){
   const route=path==="index.html"?"/":path==="academy/learn/index.html"?"/academy/learn/":"/"+path;
   const response=await fetch("https://care-and-stay-qsr-staging.onrender.com"+route+"?verify=sports-lock-v2",{redirect:"error",signal:AbortSignal.timeout(12000),headers:{"Cache-Control":"no-cache"}});
   if(!response.ok||digest(Buffer.from(await response.arrayBuffer()))!==digest(Buffer.from(expected)))throw Error("Exact locked baseline mismatch: "+path);
+  if(process.env.SPORTS_PREVIEW_VERIFY_RELOCK==="true")console.log("SPORTS_RELOCK_HTTP_VERIFIED "+path+" SHA256 "+digest(Buffer.from(expected)));
  }
 }
 assertLiveLease();
