@@ -24,7 +24,7 @@ function buildPreview(src,key,locked){
  output[path]=h.replace("<head>",'<head><meta name="robots" content="noindex,nofollow"><style>#register,#reset{display:none!important}</style>').replace(/<body([^>]*)>/,'<body$1><div role="status" style="padding:12px;background:#fff4d8;color:#342600;text-align:center">QA PREVIEW — synthetic accounts only. No real customer data or payments.</div>').replace('href="/academy/"','href="/"');
  if(locked)output[path]=output[path].replace("QA PREVIEW — synthetic accounts only. No real customer data or payments.","QA PREVIEW — sign-in locked pending staging security configuration. No real customer data or payments.");
  if(!output[path].includes("QA PREVIEW"))throw Error("Missing preview banner");
- output["academy/learn/config.js"]="// Staging publishable configuration only. Billing disabled.\nwindow.CARE_STAY_ACADEMY_CONFIG=Object.freeze("+JSON.stringify({supabaseUrl:locked?"":"https://dvdvjzqiiekakxzkhora.supabase.co",publishableKey:locked?"":key,billingEnabled:false})+");\n";
+ output["academy/learn/config.js"]="// Staging publishable configuration only. Billing disabled.\nwindow.CARE_STAY_ACADEMY_CONFIG=Object.freeze("+JSON.stringify({supabaseUrl:locked?"":"https://dvdvjzqiiekakxzkhora.supabase.co",publishableKey:locked?"":key,billingEnabled:false,sportsOnlyPreview:true})+");\n";
  output["index.html"]='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Care &amp; Stay — QA preview</title><link rel="stylesheet" href="/styles.css"></head><body><main class="container" style="padding:3rem 1rem"><h1>QSR Academy — QA preview</h1><p>Authorized synthetic test accounts only. Do not enter real customer data. Payments are disabled.</p><p><a href="/academy/learn/">Open the learner portal</a></p></main></body></html>';
  if(locked)output["index.html"]=output["index.html"].replace("Authorized synthetic test accounts only.","Sign-in is temporarily locked pending staging security configuration.");
  return output;
@@ -105,6 +105,12 @@ async function verifyStagingActivation(key,request=fetch,timeout=()=>AbortSignal
  return true;
 }
 const out=buildPreview(sources,"",locked);
+if(!locked)throw Error("Sports locked preview cannot activate");
+const lockedConfig=JSON.parse(out["academy/learn/config.js"].match(/Object\.freeze\((\{[^\r\n]+\})\)/)[1]);
+if(lockedConfig.supabaseUrl!==""||lockedConfig.publishableKey!==""||lockedConfig.billingEnabled!==false||lockedConfig.sportsOnlyPreview!==true)throw Error("Locked Sports config mismatch");
+const pinned={"academy/learn/app.js":"13327a087a9f3e52e6eecdb74ca45664f8fca95e","academy/learn/goal-maps.js":"ae17540ce7c5a34a3442c0ac150f0311cbd18e9d"};
+const blobHash=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+for(const [p,h] of Object.entries(pinned))if(blobHash(Buffer.from(out[p]))!==h)throw Error("Candidate asset mismatch: "+p);
 if(!locked){
  await verifyStagingActivation(process.env.QSR_STAGING_PUBLISHABLE_KEY||"");
  console.log("Verified staging Auth signup disabled, exact preflight origin and anonymous denial before publishing backend configuration.");
@@ -116,10 +122,13 @@ for(const [path,expected] of Object.entries(out)){
  if(!response.ok)throw Error("Hosted asset unavailable: "+path+" HTTP "+response.status);
  const actual=Buffer.from(await response.arrayBuffer());
  const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
- if(digest(actual)!==digest(Buffer.from(expected)))throw Error("Hosted asset integrity mismatch: "+path);
+ const previous={"academy/learn/app.js":"9e3047d97b18b4f4185cfd24bec6e725e82b0c5a","academy/learn/goal-maps.js":"52b570c2fd4568a5a9526650eeb7a58caef01d9d"};
+ if(previous[path]){if(blobHash(actual)!==previous[path])throw Error("Prior hosted asset mismatch: "+path);}
+ else if(path==="academy/learn/config.js"){const prior=expected.replace(',"sportsOnlyPreview":true','');if(digest(actual)!==digest(Buffer.from(prior)))throw Error("Prior hosted locked config mismatch");}
+ else if(digest(actual)!==digest(Buffer.from(expected)))throw Error("Hosted asset integrity mismatch: "+path);
  console.log("Hosted locked asset verified: "+path+" HTTP "+response.status+" SHA256 "+digest(actual));
 }
 const root=".qsr-preview-dist";
 if(existsSync(root))throw Error("Refusing to overwrite an existing output directory; use a clean checkout");
 for(const [p,content] of Object.entries(out)){const target=join(root,p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,content,{flag:"wx"});}
-console.log("QSR staging preview built: "+Object.keys(out).length+" allowlisted files; billing disabled.");
+console.log("SPORTS_LOCKED_BUILD_PASS "+JSON.stringify({files:Object.keys(out).length,sportsOnlyPreview:true,locked:true,billing:false,appBlob:blobHash(Buffer.from(out["academy/learn/app.js"])),goalBlob:blobHash(Buffer.from(out["academy/learn/goal-maps.js"])),configSha256:createHash("sha256").update(out["academy/learn/config.js"]).digest("hex")}));
