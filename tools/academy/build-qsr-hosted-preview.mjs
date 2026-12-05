@@ -31,8 +31,22 @@ function buildPreview(src,key,locked){
 }
 const files=["styles.css","academy/learn/index.html","academy/learn/app.js","academy/learn/goal-maps.js","academy/learn/abd-toolkit-ui.mjs","academy/learn/abd-toolkit-math.mjs","academy/learn/abd-manual-planner.mjs"];
 const sources=Object.fromEntries(files.map(p=>[p,readFileSync(p,"utf8")]));
-// Locked release is deliberately independent of prior environment flags.
-const locked=true;
+// Default is locked. Activation requires a fresh, independently authorized Central QA lease.
+const mode=process.env.SPORTS_PREVIEW_MODE||"locked";
+if(!["locked","locked-rehearsal","activate"].includes(mode))throw Error("Invalid Sports preview mode");
+const locked=mode!=="activate";
+const lease=process.env.ACADEMY_PREVIEW_LEASE_ID||"";
+const cutoff=Date.parse(process.env.ACADEMY_PREVIEW_ACTIVATION_CUTOFF||"");
+const expiry=Date.parse(process.env.ACADEMY_PREVIEW_LEASE_EXPIRES_AT||"");
+const key=locked?"":(process.env.QSR_STAGING_PUBLISHABLE_KEY||"");
+function assertLiveLease(){
+ if(locked)return;
+ const now=Date.now();
+ if(!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(lease))throw Error("Exact protected lease required");
+ if(!Number.isFinite(cutoff)||!Number.isFinite(expiry)||cutoff<=now||expiry-cutoff<30000||expiry-now<240000||expiry-now>1200000)throw Error("Insufficient or invalid protected activation runway");
+ if(!/^sb_publishable_[A-Za-z0-9_-]{20,}$/.test(key))throw Error("Existing staging publishable key required");
+}
+assertLiveLease();
 async function verifyStagingActivation(key,request=fetch,timeout=()=>AbortSignal.timeout(12000)){
  const base="https://dvdvjzqiiekakxzkhora.supabase.co";
  const origin="https://care-and-stay-qsr-staging.onrender.com";
@@ -55,13 +69,15 @@ async function verifyStagingActivation(key,request=fetch,timeout=()=>AbortSignal
  const page=await safe(origin+"/academy/learn/");
  if(!page.ok)throw Error("Existing hosted preview unavailable");
  const html=await page.text();
- if(!/noindex,nofollow/i.test(html)||!/synthetic accounts only/i.test(html))throw Error("Existing hosted preview not isolated");
+ if(!/noindex,nofollow/i.test(html)||!/sign-in locked pending staging security configuration/i.test(html))throw Error("Exact hosted locked preview required");
  const hosted=await safe(origin+"/academy/learn/config.js");
  if(!hosted.ok)throw Error("Existing hosted config unavailable");
- const configMatch=(await hosted.text()).match(/Object\.freeze\((\{[^\r\n]+\})\)/);
+ const hostedText=await hosted.text();
+ const configMatch=hostedText.match(/Object\.freeze\((\{[^\r\n]+\})\)/);
  if(!configMatch)throw Error("Unexpected hosted configuration");
  const previous=JSON.parse(configMatch[1]);
- if(previous.supabaseUrl!==base||previous.publishableKey!==key||previous.billingEnabled!==false)throw Error("Existing hosted configuration differs");
+ if(previous.supabaseUrl!==""||previous.publishableKey!==""||previous.billingEnabled!==false||previous.sportsOnlyPreview!==true)throw Error("Existing hosted locked configuration differs");
+ if(createHash("sha256").update(hostedText).digest("hex")!=="3fc4dd6142f12ce7953534df9fc96b178a793200259208948cdec6ceddd20e65")throw Error("Exact locked configuration hash differs");
  const payload={enrollment_id:"00000000-0000-4000-8000-000000000001",module_id:"00000000-0000-4000-8000-000000000001",location_id:"00000000-0000-4000-8000-000000000001"};
  const actions=["create_checkout","list_module_media","play_module_media"];
  const results=await Promise.all(actions.map(action=>safe(base+"/functions/v1/academy-manager",{method:"POST",headers:{Origin:origin,apikey:key,"content-type":"application/json"},body:JSON.stringify({...payload,action})})));
@@ -76,59 +92,36 @@ async function verifyStagingActivation(key,request=fetch,timeout=()=>AbortSignal
   console.log("Hosted webhook denial verified: "+name);
  }
  console.log("Existing hosted preview config and five independent public denial checks verified.");
- // Independent public release integrity: compare actual official-site bytes to
- // the verified live production deploy 3f201a7, not an unverified branch.
- // Observational only; no credentials, registration, form submit or billing.
- const publicBase="https://mycareandstay.com";
- const expected=[
- ["/stay-culture-360/qsr/","5eadc1dac08b964f0316736f8ba211ee4d5f70ad"],
- ["/employer-login/","90f9efbe3b85dd6f1aae5ce2fc82f9d1a0d2ff8a"],
- ["/individual-login/","c6b7f1d131fe36cd4078d3fed1cb8970edb12d5a"],
- ["/academy/learn/","42861a1d2bc15316c1f17194f658a4b6c834cf32"],
- ["/client-portal/","7ae4ce03227660a14e0f02dd6165efce11fba089"]
- ];
- for(const [route,blob] of expected){
-  try{
-   const response=await safe(publicBase+route);
-   if(!response.ok){console.log("Production observation "+route+" HTTP "+response.status);continue;}
-   const bytes=Buffer.from(await response.arrayBuffer());
-   const actual=createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
-   console.log("Production observation "+route+" HTTP "+response.status+" git-blob "+(actual===blob?"matches recorded release":"differs; inspect new live revision"));
-   const html=bytes.toString("utf8");
-   if(route==="/stay-culture-360/qsr/"){
-    console.log("Public QSR invitation-only price and no-payment notice: "+(/\$99/.test(html)&&/No payment is collected on this page/.test(html)&&/Invitation-only/.test(html)?"verified":"not verified"));
-    console.log("Public QSR six-month assessment inclusions: "+(html.includes("one organizational assessment per subscribed location every six months")&&html.includes("one Individual Leadership 360 assessment per GM every six months")?"verified":"not verified"));
-   }
-   if(route==="/individual-login/")console.log("Individual 360 public route points to test host: "+html.includes("care-and-stay-individual-360-test.onrender.com"));
-  }catch{console.log("Production observation "+route+" unavailable; no production assertion made.");}
- }
  return true;
 }
-const out=buildPreview(sources,"",locked);
-if(!locked)throw Error("Sports locked preview cannot activate");
-const lockedConfig=JSON.parse(out["academy/learn/config.js"].match(/Object\.freeze\((\{[^\r\n]+\})\)/)[1]);
-if(lockedConfig.supabaseUrl!==""||lockedConfig.publishableKey!==""||lockedConfig.billingEnabled!==false||lockedConfig.sportsOnlyPreview!==true)throw Error("Locked Sports config mismatch");
-const pinned={"academy/learn/app.js":"13327a087a9f3e52e6eecdb74ca45664f8fca95e","academy/learn/goal-maps.js":"ae17540ce7c5a34a3442c0ac150f0311cbd18e9d"};
+const lockedOut=buildPreview(sources,"",true);
+const out=locked?{...lockedOut}:buildPreview(sources,key,false);
+const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const blobHash=bytes=>createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+const pinned={"academy/learn/app.js":"13327a087a9f3e52e6eecdb74ca45664f8fca95e","academy/learn/goal-maps.js":"ae17540ce7c5a34a3442c0ac150f0311cbd18e9d"};
 for(const [p,h] of Object.entries(pinned))if(blobHash(Buffer.from(out[p]))!==h)throw Error("Candidate asset mismatch: "+p);
+if(digest(lockedOut["academy/learn/config.js"])!=="3fc4dd6142f12ce7953534df9fc96b178a793200259208948cdec6ceddd20e65")throw Error("Known locked rollback config mismatch");
+const cfg=JSON.parse(out["academy/learn/config.js"].match(/Object\.freeze\((\{[^\r\n]+\})\)/)[1]);
+if(cfg.billingEnabled!==false||cfg.sportsOnlyPreview!==true||(locked&&(cfg.supabaseUrl!==""||cfg.publishableKey!=="")))throw Error("Preview config mismatch");
+if(mode==="locked-rehearsal"){
+ // Distinguishable, harmless locked-state artifact; never supplies backend config.
+ out["academy/learn/config.js"]+="// LOCKED_ROLLBACK_REHEARSAL_V1\n";
+}
 if(!locked){
- await verifyStagingActivation(process.env.QSR_STAGING_PUBLISHABLE_KEY||"");
- console.log("Verified staging Auth signup disabled, exact preflight origin and anonymous denial before publishing backend configuration.");
+ await verifyStagingActivation(key);
+ assertLiveLease();
 }
-// Verify actual previously deployed locked asset bytes through the existing networked build environment.
-for(const [path,expected] of Object.entries(out)){
- const route=path==="index.html"?"/":path==="academy/learn/index.html"?"/academy/learn/":"/"+path;
- const response=await fetch("https://care-and-stay-qsr-staging.onrender.com"+route+"?verify=31fa981",{redirect:"error",signal:AbortSignal.timeout(12000),headers:{"Cache-Control":"no-cache"}});
- if(!response.ok)throw Error("Hosted asset unavailable: "+path+" HTTP "+response.status);
- const actual=Buffer.from(await response.arrayBuffer());
- const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
- const previous={"academy/learn/app.js":"9e3047d97b18b4f4185cfd24bec6e725e82b0c5a","academy/learn/goal-maps.js":"52b570c2fd4568a5a9526650eeb7a58caef01d9d"};
- if(previous[path]){if(blobHash(actual)!==previous[path])throw Error("Prior hosted asset mismatch: "+path);}
- else if(path==="academy/learn/config.js"){const prior=expected.replace(',"sportsOnlyPreview":true','');if(digest(actual)!==digest(Buffer.from(prior)))throw Error("Prior hosted locked config mismatch");}
- else if(digest(actual)!==digest(Buffer.from(expected)))throw Error("Hosted asset integrity mismatch: "+path);
- console.log("Hosted locked asset verified: "+path+" HTTP "+response.status+" SHA256 "+digest(actual));
+// Activation checks exact locked baseline; relock deliberately does not depend on
+// an active config or reachable prior site. This is a fail-closed rollback build.
+if(mode!=="locked"){
+ for(const [path,expected] of Object.entries(lockedOut)){
+  const route=path==="index.html"?"/":path==="academy/learn/index.html"?"/academy/learn/":"/"+path;
+  const response=await fetch("https://care-and-stay-qsr-staging.onrender.com"+route+"?verify=sports-lock-v2",{redirect:"error",signal:AbortSignal.timeout(12000),headers:{"Cache-Control":"no-cache"}});
+  if(!response.ok||digest(Buffer.from(await response.arrayBuffer()))!==digest(Buffer.from(expected)))throw Error("Exact locked baseline mismatch: "+path);
+ }
 }
+assertLiveLease();
 const root=".qsr-preview-dist";
 if(existsSync(root))throw Error("Refusing to overwrite an existing output directory; use a clean checkout");
 for(const [p,content] of Object.entries(out)){const target=join(root,p);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,content,{flag:"wx"});}
-console.log("SPORTS_LOCKED_BUILD_PASS "+JSON.stringify({files:Object.keys(out).length,sportsOnlyPreview:true,locked:true,billing:false,appBlob:blobHash(Buffer.from(out["academy/learn/app.js"])),goalBlob:blobHash(Buffer.from(out["academy/learn/goal-maps.js"])),configSha256:createHash("sha256").update(out["academy/learn/config.js"]).digest("hex")}));
+console.log("SPORTS_CONTROLLED_PREVIEW_BUILD "+JSON.stringify({mode,files:Object.keys(out).length,locked,billing:false,sportsOnlyPreview:true,appBlob:blobHash(Buffer.from(out["academy/learn/app.js"])),goalBlob:blobHash(Buffer.from(out["academy/learn/goal-maps.js"])),configSha256:digest(out["academy/learn/config.js"])}));
