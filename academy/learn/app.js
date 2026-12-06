@@ -474,7 +474,7 @@
     track.setAttribute('aria-valuemax',String(lessons.length));track.setAttribute('aria-valuenow',String(finished));track.setAttribute('aria-label','Course progress');
     const fill=elt('div',undefined,'academy-track-fill');fill.style.width=(lessons.length?100*finished/lessons.length:0)+'%';
     track.append(fill);summary.append(head,track);lessonsNode.append(summary);
-    if (e.status === 'completed') {
+    if (e.status === 'completed' && course.slug !== 'stay-culture-student-athlete-leadership-v1') {
       const current = () => epoch === mediaEpoch && enrollment?.id === e.id && !!user && !recovering;
       summary.append(button('Download completion certificate', async () => {
         try { await downloadCertificate(e.id, current); }
@@ -625,7 +625,8 @@
     if(!current())return;
     const reflectionSection=elt('section',undefined,'academy-question');
     reflectionSection.append(elt('h3','Private reflection — just for you'));
-    reflectionSection.append(elt('p','Use this space for your own thoughts, questions, and learning. It is not shared with a GM, manager, or reviewer.'));
+    const sportsCourse=courseSlug==='stay-culture-student-athlete-leadership-v1';
+    reflectionSection.append(elt('p',sportsCourse?'Optional private reflection. Use fictional or nonidentifying examples. Do not enter names, health information or safety reports. Coaches and staff cannot read these reflections in the ordinary Academy interface. For a serious concern, contact a trusted adult or your school’s reporting channel; this space is not monitored for emergencies.':'Use this space for your own thoughts, questions, and learning. It is not shared with a GM, manager, or reviewer.'));
     const reflectionLabel=elt('label','My private reflection');
     const input=elt('textarea',undefined,'academy-input');
     input.rows=5;input.value=notes[0]?.body||'';
@@ -648,6 +649,7 @@
     reflectionSection.append(reflectionSave,reflectionStatus);
     detail.append(reflectionSection);
 
+    if (!sportsCourse) {
     const existing=await read('academy_submissions',q=>q.select('body').eq('enrollment_id',enrollmentId).eq('lesson_id',l.id));
     if(!current())return;
     const practiceSection=elt('section',undefined,'academy-question');
@@ -679,6 +681,11 @@
     });
     practiceSection.append(practiceSave,practiceStatus);
     detail.append(practiceSection);
+    } else {
+      const practiceSection=elt('section',undefined,'academy-question');
+      practiceSection.append(elt('h3','Put it into practice'),elt('p','Try one safe leadership action in sports, school, home or another ordinary setting. Use the optional private worksheet below to review what you learned. You do not need to share a written account with a coach or reviewer.'));
+      detail.append(practiceSection);
+    }
     if (courseSlug !== 'stay-culture-leadership-academy') {
       try {
         await loadWorksheets(l.id, enrollmentId, current);

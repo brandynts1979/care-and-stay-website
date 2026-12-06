@@ -87,4 +87,17 @@ window.ACADEMY_GOAL_MAPS = {
       {"label":"Growth and sustainable leadership","lessons":["d919eca8-1cb9-8e53-aa5e-075333e74df8","10613b17-8cd1-878d-a415-6760da84e595","0533c44a-4b7b-8f4f-b977-21b3372005cb"]},
     ],
   },
+  '400c1056-4349-8082-95a1-1ccd75b53b33': {
+    slug: 'stay-culture-student-athlete-leadership-v1',
+    goals: [
+      {"label":"Influence through service, not status","lessons":["92ea6eae-43ca-86b4-b0b4-2b6a198fa77a","5b931103-4704-8b2e-8166-ede6372195e7","ac4d4bcb-bca5-8208-9f70-19e059b5175d","3dd1eae6-e743-8ca6-9a1a-fe2dcb97c7e6"]},
+      {"label":"Self-awareness and emotional regulation","lessons":["b538f39f-2b2b-892a-9e8c-352cd0d76f28","9f64d1d2-0395-83f4-a320-f1aafa73238d","85ffbdb7-543e-8167-ba9a-5ded503d86e2","2d1e4f7b-43cf-8a92-b832-9711e09e8b42"]},
+      {"label":"Belonging, trust and appreciation","lessons":["3a83eb6d-294a-88cd-8c1f-a44817fe188f","e0b4188a-4b42-84ba-a724-ce5c023a49c3","2dbb767f-a747-8dbf-9ed5-60c8ffd06414","e3bcb58d-dc49-89c3-8714-9e8b927fedeb"]},
+      {"label":"Appreciative listening and feedback","lessons":["ccc9d4a8-06cd-844f-8ee8-2421d8053264","69b96c49-f1f5-81fd-9b3b-ff27d59a70cf","1f00d65e-f831-8453-afc3-050f339686c4","b02027ae-9bd4-85db-857b-3b05dfa0f785"]},
+      {"label":"Resilience and conflict transformation","lessons":["1df84392-becc-889f-9a03-cda06d91061f","9ece1e21-78d6-8da7-80ab-c239646481c3","0d84cbe3-5cfa-8aaa-aae7-8178a53aecde","aeb0fe94-597a-85fe-a063-e87ff20293e0"]},
+      {"label":"Ethics and responsible action","lessons":["762a83b8-ab17-8acd-9be1-303ba8059759","6afe1f5e-1720-8d54-8fed-74c9e1f91ee4","5a9acc0b-0ff5-88c9-899d-33708a609023","bea93398-ee30-8fdb-9fe7-b77429496fd0"]},
+      {"label":"Coaching, empowerment and growth","lessons":["6e2ec567-253c-863a-8593-19babbf70869","3b5df994-cdb4-859b-8b9e-c6206710ae51","c516e44a-c9d2-88b4-8622-abb0a4b038a2","a17b933a-d675-8e44-8778-a88b0a787a42"]},
+      {"label":"Purpose, transfer and sustainable growth","lessons":["27703cfb-7fee-81fe-9f4f-b3b727d4da09","6f9d047a-ff1f-825f-bb65-b29591df2bcf","4f6cfd38-02da-8a96-a5ea-2ea4868fb5e0","7a845d0f-c811-8520-b1bc-b5e8dfc6146b"]},
+    ],
+  },
 };
