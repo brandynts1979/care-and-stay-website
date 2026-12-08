@@ -1,0 +1,215 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Partnership 360 | Care &amp; Stay Founder Preview</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://nefumogyvoqdwtukhcet.supabase.co; base-uri 'none'; form-action 'none'; img-src 'none'"><style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#203630;background:#f3f6f4}*{box-sizing:border-box}body{margin:0}header{background:#173f35;color:white;padding:2rem max(1rem,calc((100% - 960px)/2))}header h1{margin:.4rem 0;font-size:clamp(1.6rem,4vw,2.5rem)}main{max-width:960px;margin:auto;padding:1rem}section{background:white;border:1px solid #cddad2;border-radius:12px;padding:1.4rem;margin-bottom:1rem}h2{margin-top:0}label{display:block;font-weight:600;margin:.8rem 0 .2rem}input,select,textarea,button{font:inherit;padding:.65rem;border:1px solid #677e72;border-radius:6px;max-width:100%}input:not([type=checkbox]),select,textarea{width:100%}button{background:#235d4d;color:white;cursor:pointer;margin:.5rem .35rem .25rem 0}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #a36b0c;outline-offset:2px}button.secondary{background:white;color:#235d4d}fieldset{border:1px solid #d5e0d9;margin:1rem 0;border-radius:6px}legend{font-weight:700}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0;padding:.8rem;background:#f1f5f2}small{display:block}.notice{background:#fff4d8;color:#493808;padding:1rem;border-radius:6px}progress{width:100%}.score{font-size:2rem;font-weight:bold}dl{display:grid;grid-template-columns:1fr auto;gap:.4rem}dd{margin:0} .hidden{display:none}@media print{header{background:white;color:black}#admin,#participant,#notice{display:none}section{border:0}}
+</style></head><body><header><div>CARE & STAY / ATTRACT. THRIVE. STAY.</div><h1>Partnership 360</h1><div>Develop relationships that thrive and endure.</div></header><main>
+<p class="notice" id="notice"><strong>Private founder preview.</strong> Do not enter real participant data. New campaigns use founder-approved Partnership 360 Version 1, for developmental use only; historical synthetic campaigns retain their original instrument. Use only the authorized founder account. Public enrollment and commercial use are not available.</p>
+<section id="login"><h2>Founder sign-in</h2><p>Authorized founder only. Do not enter real participant information.</p><form id="loginForm"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button id="signIn" type="submit">Sign in</button></form><button id="signOut" hidden class="secondary">Sign out</button><output id="loginStatus" role="status" aria-live="polite"></output></section><section id="admin" hidden><h2>Administrator workspace</h2><input id="adminKey" type="hidden"><input id="tenant" type="hidden"><label for="organization">Organization</label><select id="organization"></select><button id="list" class="secondary">Load assessments</button><button id="listOlder" class="secondary" hidden>Load older assessments</button><label for="assessmentList">Saved assessments</label><select id="assessmentList"><option value="">Load your organization’s assessments</option></select><label for="assessmentTitle">New assessment or reassessment title</label><input id="assessmentTitle" maxlength="120" placeholder="Synthetic partnership review"><label for="mode">Assessment mode</label><select id="mode"><option value="portfolio">Organizational partnership portfolio</option><option value="strategic_partnership">Individual strategic partnership</option></select><button id="create">Create draft</button><label for="assessment">Assessment ID</label><input id="assessment"><button id="open">Open assessment</button><label for="person">Fictional participant ID</label><input id="person"><label for="perspective">Perspective</label><select id="perspective"><option value="internal">Internal</option><option value="external">External</option></select><button id="invite">Issue invitation</button><label for="inviteId">Invitation ID</label><input id="inviteId"><button id="revoke" class="secondary">Revoke unused invitation</button><div id="inviteHandoff" hidden><label for="inviteLink">Private invitation link</label><input id="inviteLink" type="text" readonly autocomplete="off" spellcheck="false"><button id="copyInvite" class="secondary">Copy invitation link</button></div><output id="adminStatus" role="status" aria-live="polite">Create or enter an assessment to begin.</output><button id="publish">Close and publish report</button><button id="report" class="secondary">Retrieve existing report</button><button id="reassess" class="secondary">Create or reopen follow-up assessment</button><button id="compare" class="secondary">Compare selected follow-up with baseline</button><button id="purgeprivate" class="secondary">Delete closed assessment participant data</button><button id="plan" class="secondary">Open private development plan</button><form id="planForm" hidden><fieldset><legend>Organization’s private development plan</legend><label for="plan30">Day 30 milestone</label><textarea id="plan30" maxlength="1000" required></textarea><label for="plan60">Day 60 milestone</label><textarea id="plan60" maxlength="1000" required></textarea><label for="plan90">Day 90 milestone</label><textarea id="plan90" maxlength="1000" required></textarea><button type="submit">Save milestones</button></fieldset></form><button id="review" class="secondary">Open executive review</button><form id="reviewForm" hidden><fieldset><legend>Executive discussion priority</legend><label for="reviewPriority">Select a priority from the released evidence</label><select id="reviewPriority" required></select><p id="reviewState"></p><button id="suggestreview" type="button" class="secondary" hidden>Suggest a priority</button><label><input type="checkbox" id="reviewConfirmed" required> I reviewed the aggregate evidence and approve this priority.</label><button type="submit">Approve priority</button><p>For Academy follow-up, choose a learning goal with the participants. Use Academy’s own access and enrollment process. Keep survey data in Partnership 360.</p></fieldset></form><button id="summit" class="secondary">Open private Growth Summit agenda</button>
+<form id="summitForm" hidden>
+ <fieldset><legend>Appreciative Growth Summit</legend>
+ <p id="summitEvidence"></p>
+ <p>Use released aggregate evidence as a discussion starter. Keep individual feedback and participant identifiers out of the agenda.</p>
+ <label for="summitTopic">Shared affirmative topic</label><textarea id="summitTopic" maxlength="1000" required></textarea>
+ <label for="summitDiscover">Discover partnership strengths and examples</label><textarea id="summitDiscover" maxlength="1000" required></textarea>
+ <label for="summitDream">Dream of mutual aspirations and a preferred future</label><textarea id="summitDream" maxlength="1000" required></textarea>
+ <label for="summitDesign">Design actionable commitments, owners and due dates</label><textarea id="summitDesign" maxlength="1000" required></textarea>
+ <label for="summitDestiny">Destiny sustainability measures and 30/60/90-day checkpoints</label><textarea id="summitDestiny" maxlength="1000" required></textarea>
+ <button type="submit">Save private Summit agenda</button>
+ </fieldset>
+</form></section>
+<section id="participant" hidden><h2>Participant assessment</h2><p>Participation is voluntary. Declining will not affect your relationship. Do not enter identifying details. Assessment wording is determined by the verified invitation. Do not use real participant data in this environment.</p><input id="participantKey" type="hidden"><label for="participantAssessment">Assessment ID</label><input id="participantAssessment"><label for="token">Invitation token</label><input id="token" type="password" autocomplete="off"><button id="inspect">Verify invitation</button><button id="withdraw" class="secondary">Withdraw from this open assessment</button><output id="participantStatus" role="status" aria-live="polite">Verify your invitation before proceeding.</output><form id="questions" hidden><label><input type="checkbox" id="consent"> I voluntarily agree to complete this synthetic test.</label><p><span id="instrumentInstructions"></span></p><label for="progress">Items answered</label><progress id="progress" max="42" value="0"></progress><span id="progressText" aria-live="polite">0 of 42</span><div id="items"></div><fieldset><legend>Optional appreciative reflections</legend><p>Do not identify people, patients or confidential commercial information.</p><div id="reflectionItems"></div></fieldset><button type="button" id="saveDraft" class="secondary">Save and resume later</button><button type="submit" id="submitAssessment">Submit assessment</button></form></section>
+<section id="results" hidden><h2>Confidential partnership report</h2><p>Synthetic data · Candidate scoring, not a validated benchmark.</p><div id="reportBody"></div><button id="print" class="secondary">Print report</button></section>
+</main><script>
+const $=id=>document.getElementById(id);
+const pillars=['Strategic Relevance','Shared Purpose','Relational Trust','Mutual Value Creation','Collaborative Engagement','Continuous Evolution','Partnership Sustainability'];
+const keys=['strategic_relevance','shared_purpose','relational_trust','mutual_value_creation','collaborative_engagement','continuous_evolution','partnership_sustainability'];
+let verified=null,founderToken=null,founderExpiry=0,founderGeneration=0,loginBlocked=false;const authConfig={"origin":"https://nefumogyvoqdwtukhcet.supabase.co","publishableKey":"sb_publishable_8fGiP3hHbZhR7bR5yTTHgA_a3ddPeh_"};const operationConfig={"organizations":{"fields":[],"tenant":"null"},"list":{"fields":["beforeId"],"tenant":"required"},"create":{"fields":["mode","title"],"tenant":"required"},"reassess":{"fields":["assessmentId","title"],"tenant":"required"},"open":{"fields":["assessmentId"],"tenant":"required"},"invite":{"fields":["assessmentId","principalId","perspective"],"tenant":"required"},"revoke":{"fields":["assessmentId","invitationId"],"tenant":"required"},"inspect":{"fields":["assessmentId","token"],"tenant":"null"},"save":{"fields":["assessmentId","token","consent","answers","revision","reflections","instrumentVersion"],"tenant":"null"},"submit":{"fields":["assessmentId","token","consent","answers","revision","reflections","instrumentVersion"],"tenant":"null"},"withdraw":{"fields":["assessmentId","token"],"tenant":"null"},"publish":{"fields":["assessmentId"],"tenant":"required"},"report":{"fields":["assessmentId"],"tenant":"required"},"compare":{"fields":["assessmentId"],"tenant":"required"},"purgeprivate":{"fields":["assessmentId"],"tenant":"required"},"plan":{"fields":["assessmentId"],"tenant":"required"},"saveplan":{"fields":["assessmentId","revision","milestones"],"tenant":"required"},"review":{"fields":["assessmentId"],"tenant":"required"},"approvereview":{"fields":["assessmentId","revision","pillar","confirmed"],"tenant":"required"},"summit":{"fields":["assessmentId"],"tenant":"required"},"savesummit":{"fields":["assessmentId","revision","agenda"],"tenant":"required"}};
+function val(id){return id==='adminKey'||id==='participantKey'?(founderToken||''):$(id).value.trim()}
+function clearInviteLink(){
+ $('inviteHandoff').hidden=true;$('inviteLink').value='';
+}
+$('copyInvite').addEventListener('click',async()=>{
+ const link=val('inviteLink');
+ if(!link)return;
+ try{await navigator.clipboard.writeText(link);if(link===val('inviteLink'))status('adminStatus','Invitation link copied. Share it privately with the intended participant.');}
+ catch{if(link===val('inviteLink')){$('inviteLink').select();status('adminStatus','Copy the selected link and share it privately with the intended participant.');}}
+});
+async function api(path,token,body){
+ if(!token||!['/admin','/participant','/session'].includes(path))throw Error('Sign-in required');
+ const action=path==='/session'?'session':body.action;
+ const participant=['inspect','save','submit','withdraw'];
+ if(path==='/participant'&&!participant.includes(action)||path==='/admin'&&participant.includes(action))throw Error('Request unavailable');
+ if(action==='suggestreview')throw Error('Automated suggestions are not available in this preview.');
+ if(action!=='session'&&!Object.prototype.hasOwnProperty.call(operationConfig,action))throw Error('Request unavailable');
+ const contract=operationConfig[action],data={};
+ if(contract)for(const field of contract.fields)if(body[field]!==undefined)data[field]=body[field];
+ const request=action==='session'?{}:{p_tenant:contract.tenant==='null'?null:body.tenantId,p_data:data};
+ const response=await fetch(authConfig.origin+'/rest/v1/rpc/p360_'+action,{method:'POST',headers:{apikey:authConfig.publishableKey,'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(request),cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});
+ if(!response.ok)throw Error(response.status===401||response.status===403?'Access unavailable or session expired.':'Request unavailable.');
+ return response.json();
+}
+function status(id,msg){$(id).textContent=msg}
+function showReport(data){const el=$('reportBody');el.replaceChildren();$('results').hidden=false;const add=(tag,txt,parent=el)=>{const n=document.createElement(tag);n.textContent=txt;parent.append(n);return n};if(data.status==='suppressed'){add('p','Results withheld: insufficient eligible respondents.');return}const score=add('p','Partnership Health Index: '+data.overall.phi+' / 100');score.className='score';function summary(name,s){add('h3',name);const dl=add('dl','');for(const [i,k] of keys.entries()){add('dt',pillars[i],dl);add('dd',s.pillars[k]+' / 100',dl)}for(const k of ['attract','thrive','stay']){add('dt',k[0].toUpperCase()+k.slice(1),dl);add('dd',s.dimensions[k]+' / 100',dl)}}summary('Overall',data.overall);if(data.comparison){summary('Internal perspective',data.comparison.internal);summary('External perspective',data.comparison.external)}else add('p','Perspective comparison withheld to protect confidentiality.');const insight=data.insights;if(insight?.status==='available'){add('h3','Developmental interpretation');add('p',insight.flat?'The seven pillar scores are tied. No relative strength or priority is inferred.':'Relative high: '+insight.highest.map(x=>x.label+' ('+x.score+')').join(', ')+'; relative low: '+insight.lowest.map(x=>x.label+' ('+x.score+')').join(', '));if(insight.gaps){add('h3','Perspective differences');const dl=add('dl','');for(const x of insight.gaps){add('dt',x.label,dl);add('dd',(x.difference>0?'+':'')+x.difference+' pts',dl)}add('p','Differences are internal minus external; neither perspective is treated as the correct one.')}add('h3','Appreciative discussion');const questions=add('ul','');for(const x of insight.discussion)add('li',x.pillar+': '+x.question,questions);add('h3','30 / 60 / 90 day development plan');for(const step of insight.plan){add('h4',step.period);add('p',step.action);add('p','Suggested measure: '+step.measure)}add('p',insight.caveat);add('p','Candidate rule-based guidance, not an AI-generated report.')}}
+let adminGeneration=0,planRevision=null,reviewRevision=null,assessmentCursor=null,summitRevision=null;
+function resetInventory(){
+ assessmentCursor=null;
+ $('listOlder').hidden=true;
+ $('assessmentList').replaceChildren(new Option('Load your organization’s assessments',''));
+}
+function resetReview(){
+ reviewRevision=null;$('reviewForm').hidden=true;$('reviewForm').reset();$('reviewPriority').replaceChildren();$('reviewState').textContent='';
+}
+function showReview(data){
+ reviewRevision=data.revision;
+ const selected=data.suggestedPillar||data.approvedPillar||'';
+ const select=$('reviewPriority');
+ select.replaceChildren(new Option('Choose a discussion priority',''));
+ for(const choice of data.choices)select.append(new Option(choice.label+' · '+choice.score+' / 100',choice.key));
+ select.value=selected;
+ $('reviewConfirmed').checked=false;
+ $('suggestreview').hidden=!data.suggestionEnabled;
+ $('reviewState').textContent=data.suggestedPillar?'Suggested priority awaits your review.':data.approvedPillar?'A reviewer approved the selected priority.':'Awaiting human review.';
+ $('reviewForm').hidden=false;
+}
+const planFields=['plan30','plan60','plan90'];
+const summitFields=['summitTopic','summitDiscover','summitDream','summitDesign','summitDestiny'];
+function resetSummit(){summitRevision=null;$('summitForm').hidden=true;$('summitForm').reset();$('summitEvidence').textContent=''}
+function showSummit(data){
+ summitRevision=data.revision;
+ const highs=data.relativeHighs.map(item=>item.label+' ('+item.score+' / 100)').join(', ');
+ const strengthPrompt=highs?'Explore the experience behind these relative highs: '+highs+'.':'The seven pillar scores are tied. Ask participants to identify examples of effective collaboration.';
+ const priority=data.priority?' Reviewed discussion priority: '+data.priority.label+' ('+data.priority.score+' / 100).':'';
+ $('summitEvidence').textContent=strengthPrompt+priority;
+ for(const [i,id] of summitFields.entries())$(id).value=data.agenda?.[i]??'';
+ $('summitForm').hidden=false;
+}
+function resetPlan(){resetReview();resetSummit();planRevision=null;$('planForm').hidden=true;$('planForm').reset()}
+function showPlan(data){
+ planRevision=data.revision;
+ for(const [i,id] of planFields.entries())$(id).value=data.milestones?.[i]??'';
+ $('planForm').hidden=false;
+}
+async function admin(action,{beforeId}={}){const generation=++adminGeneration;
+ clearInviteLink();
+ const assessmentId=val('assessment');
+ if(action==='plan')resetPlan();
+ if(action==='review')resetReview();
+ if(action==='summit')resetSummit();
+ try{const data=await api('/admin',val('adminKey'),{action,tenantId:val('tenant'),assessmentId,beforeId,mode:val('mode'),title:val('assessmentTitle')||undefined,principalId:val('person'),perspective:val('perspective'),invitationId:val('inviteId'),revision:({approvereview:reviewRevision,savesummit:summitRevision,saveplan:planRevision})[action],agenda:action==='savesummit'?summitFields.map(val):undefined,pillar:action==='approvereview'?val('reviewPriority'):undefined,confirmed:action==='approvereview'&&$('reviewConfirmed').checked,milestones:action==='saveplan'?planFields.map(val):undefined});if(generation!==adminGeneration)return;if(action==='list'){
+ const select=$('assessmentList');
+ if(!beforeId)select.replaceChildren(new Option('Choose an assessment',''));
+ const listed=new Set(Array.from(select.options,option=>option.value));
+ for(const a of data.assessments){
+  if(!listed.has(a.id))select.append(new Option(a.title+' · '+a.status+(a.previousAssessmentId?' · follow-up':'')+' · '+a.mode.replaceAll('_',' '),a.id));
+ }
+ if(Array.from(select.options).some(option=>option.value===assessmentId))select.value=assessmentId;
+ assessmentCursor=data.nextCursor;
+ $('listOlder').hidden=!assessmentCursor;
+ status('adminStatus',beforeId?'Older assessments loaded.':'Saved assessments loaded.');
+ return;
+}if(action==='create'||action==='reassess'){
+ const select=$('assessmentList');
+ const label=data.title+' · '+data.status+(action==='reassess'?' · follow-up':'');
+ const existing=Array.from(select.options).find(option=>option.value===data.id);
+ if(existing)existing.text=label;else select.append(new Option(label,data.id));
+ $('assessment').value=data.id;select.value=data.id;
+ resetPlan();$('inviteId').value='';$('results').hidden=true;$('reportBody').replaceChildren();
+ status('adminStatus',action==='reassess'?'Follow-up assessment selected. Status: '+data.status:'Draft created.');
+ return;
+}if(action==='compare'){
+ const format=value=>(value>0?'+':'')+value+' points';
+ const content=$('reportBody');content.replaceChildren();
+ const note=document.createElement('p');
+ note.textContent='Change in Partnership Health Index: '+format(data.phiChange)+
+  '. Scores describe the eligible participants in each round. Differences may reflect changes in who responded or how they answered.';
+ const list=document.createElement('ul');
+ for(const pillar of data.pillars){
+  const item=document.createElement('li');item.textContent=pillar.label+' · '+format(pillar.change);list.append(item);
+ }
+ content.append(note,list);$('results').hidden=false;status('adminStatus','Follow-up comparison loaded.');return;
+}if(action==='summit'||action==='savesummit'){
+ showSummit(data);status('adminStatus',action==='summit'?'Private Summit agenda opened.':'Private Summit agenda saved.');return;
+}if(['review','approvereview','suggestreview'].includes(action)){showReview(data);status('adminStatus',action==='approvereview'?'Executive priority approved.':'Executive review opened.');return}if(action==='purgeprivate'){status('adminStatus','Participant data deleted from the active database for this closed assessment.');return}if(action==='plan'||action==='saveplan'){showPlan(data);status('adminStatus',action==='saveplan'?'Milestones saved.':'Private plan opened.');return}if(action==='invite'){$('inviteId').value=data.id;$('inviteLink').value=new URL(location.pathname+'#invite='+assessmentId+'.'+data.token,location.origin).href;$('inviteHandoff').hidden=false;status('adminStatus','Invitation created. Share the link privately with the intended participant.');return}if(action==='publish'||action==='report'){showReport(data);status('adminStatus','Report retrieved.');return}status('adminStatus',JSON.stringify(data,null,2))}catch(e){if(generation===adminGeneration)status('adminStatus',e.message)}}
+$('listOlder').addEventListener('click',()=>{if(assessmentCursor)admin('list',{beforeId:assessmentCursor})});
+$('assessmentList').addEventListener('change',()=>{$('assessment').value=val('assessmentList');$('assessment').dispatchEvent(new Event('input',{bubbles:true}));});
+for(const id of ['adminKey','tenant','assessment'])$(id).addEventListener('input',()=>{if(id!=='assessment')resetInventory();adminGeneration++;clearInviteLink();resetPlan();$('results').hidden=true;$('reportBody').replaceChildren();$('inviteId').value='';status('adminStatus','Context changed. Verify your next action.')});
+for(const a of ['list','create','reassess','open','invite','revoke','publish','report','purgeprivate','plan','review','suggestreview','summit','compare'])$(a).addEventListener('click',()=>{if(a==='publish'&&!confirm('Close this assessment permanently and publish a fixed snapshot?'))return;if(a==='purgeprivate'&&!confirm('Permanently delete invitations, drafts, responses and reflections for this closed assessment? The aggregate report, executive review, development plan and Summit agenda will be retained.'))return;admin(a)});
+$('summitForm').addEventListener('submit',e=>{e.preventDefault();if(summitRevision!==null)admin('savesummit')});
+$('reviewForm').addEventListener('submit',e=>{e.preventDefault();if(reviewRevision!==null)admin('approvereview')});
+$('planForm').addEventListener('submit',e=>{e.preventDefault();if(planRevision!==null)admin('saveplan')});
+// Exact approved source: bd02c43b2a78c466f06f9c31d420fa65b8f911c2; approval PR #9 comment 7400177198.
+const approvedInstrument = {"version":"partnership-developmental-v1","instructions":"Assess the working relationship between the focal organization and its partner(s), not an individual's performance or internal employment culture. For a portfolio campaign, answer about the specified portfolio based on firsthand experience; for a strategic partnership, answer about the named relationship. Internal and external respondents receive identical statements and reference definitions. Participation is voluntary. 1 Strongly disagree; 2 Disagree; 3 Neither agree nor disagree; 4 Agree; 5 Strongly agree; N/A Insufficient experience or not applicable. Unanswered is not N/A. Optional reflections: do not identify people, patients or confidential commercial information.","anchors":[["","Choose response"],["1","Strongly disagree"],["2","Disagree"],["3","Neither agree nor disagree"],["4","Agree"],["5","Strongly agree"],["na","N/A Insufficient experience or not applicable"]],"groups":[{"dimension":"Attract","pillar":"Strategic Relevance","items":[{"id":"SR01","statement":"The partnership addresses needs that matter to the organizations involved."},{"id":"SR02","statement":"The partnership draws on the distinctive strengths of the organizations involved."},{"id":"SR03","statement":"The partnership's priorities reflect the needs of the people or communities it serves."},{"id":"SR04","statement":"The organizations understand the context in which their partners operate."},{"id":"SR05","statement":"The partnership adapts its focus as relevant needs and opportunities emerge."},{"id":"SR06","statement":"The reasons for maintaining this partnership are clear."}],"reflection":"What emerging opportunities could we help you pursue?"},{"dimension":"Attract","pillar":"Shared Purpose","items":[{"id":"SP01","statement":"The organizations have a shared understanding of what the partnership exists to accomplish."},{"id":"SP02","statement":"The partnership is guided by aspirations that matter to both organizations."},{"id":"SP03","statement":"The organizations' expectations of the partnership are compatible."},{"id":"SP04","statement":"Decisions about partnership priorities reflect its shared purpose."},{"id":"SP05","statement":"The organizations understand how their respective contributions support shared goals."},{"id":"SP06","statement":"The partnership's desired outcomes are clearly articulated."}],"reflection":"What meaningful aspiration could our organizations pursue together?"},{"dimension":"Thrive","pillar":"Relational Trust","items":[{"id":"RT01","statement":"The organizations follow through on their commitments to one another."},{"id":"RT02","statement":"The organizations communicate honestly about limitations and concerns."},{"id":"RT03","statement":"The organizations handle confidential information responsibly."},{"id":"RT04","statement":"Partners can raise difficult issues without fear of damaging the relationship."},{"id":"RT05","statement":"The organizations acknowledge and address mistakes in their partnership."},{"id":"RT06","statement":"The organizations demonstrate respect for one another's expertise and judgment."}],"reflection":"What experiences have strengthened your confidence in our organization?"},{"dimension":"Thrive","pillar":"Mutual Value Creation","items":[{"id":"MV01","statement":"The partnership creates meaningful benefits for the organizations involved."},{"id":"MV02","statement":"The organizations contribute expertise that complements one another's strengths."},{"id":"MV03","statement":"The partnership creates value beyond what the organizations could readily achieve independently."},{"id":"MV04","statement":"The organizations understand the value their partners receive from the relationship."},{"id":"MV05","statement":"The organizations recognize one another's contributions."},{"id":"MV06","statement":"The partnership's activities support the intended beneficiaries of the relationship."}],"reflection":"What unique strengths or expertise would you like to see us leverage more?"},{"dimension":"Thrive","pillar":"Collaborative Engagement","items":[{"id":"CE01","statement":"The organizations communicate with one another when coordination is needed."},{"id":"CE02","statement":"The organizations know whom to contact when partnership issues arise."},{"id":"CE03","statement":"Relevant partners have opportunities to contribute to decisions that affect them."},{"id":"CE04","statement":"The organizations coordinate their responsibilities effectively."},{"id":"CE05","statement":"The organizations respond to reasonable partner requests in a timely manner."},{"id":"CE06","statement":"The organizations work together constructively when disagreements arise."}],"reflection":"Describe a time when our relationship was particularly valuable to you. What made it successful?"},{"dimension":"Stay","pillar":"Continuous Evolution","items":[{"id":"EV01","statement":"The organizations seek feedback about how the partnership is working."},{"id":"EV02","statement":"The organizations learn from successful partnership experiences."},{"id":"EV03","statement":"The organizations explore new approaches together when opportunities arise."},{"id":"EV04","statement":"The organizations adapt their practices in response to what they learn."},{"id":"EV05","statement":"The organizations review progress toward shared partnership goals."},{"id":"EV06","statement":"The organizations make time for developing the relationship beyond immediate transactions."}],"reflection":"What could we learn, create or experiment with together?"},{"dimension":"Stay","pillar":"Partnership Sustainability","items":[{"id":"PS01","statement":"The partnership has commitments that extend beyond immediate transactions."},{"id":"PS02","statement":"The organizations have the capacity to sustain their agreed contributions."},{"id":"PS03","statement":"The partnership can maintain continuity when key personnel change."},{"id":"PS04","statement":"The organizations address foreseeable risks to the partnership's continuity."},{"id":"PS05","statement":"The organizations review whether the partnership remains mutually worthwhile."},{"id":"PS06","statement":"The organizations demonstrate a willingness to invest in the partnership's future."}],"reflection":"Imagine our partnership three years from now at its very best. What would it look like?"}]};
+function renderInstrument(version){
+ const approved=version===approvedInstrument.version;
+ if(!approved&&version!=='synthetic-placeholder-v1')throw Error('Unsupported instrument version');
+ $('items').replaceChildren();$('reflectionItems').replaceChildren();
+ $('instrumentInstructions').textContent=approved?'Partnership 360 Version 1 — developmental use. '+approvedInstrument.instructions:'Historical synthetic placeholder assessment. Choose one response for each numbered item. N/A means insufficient experience.';
+ for(const [p,title] of pillars.entries()){
+  const field=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=title;field.append(legend);
+  for(let i=0;i<6;i++){
+   const n=p*6+i+1,label=document.createElement('label'),select=document.createElement('select'),item=approvedInstrument.groups[p].items[i];
+   select.id='item'+n;select.dataset.itemId=approved?item.id:'synthetic-'+n;select.required=true;label.htmlFor=select.id;
+   label.textContent=approved?item.id+' — '+item.statement:'Synthetic item '+n;
+   const options=approved?approvedInstrument.anchors:[['','Choose response'],['1','Strongly disagree'],['2','Disagree'],['3','Neutral'],['4','Agree'],['5','Strongly agree'],['na','N/A – insufficient experience']];
+   for(const [v,t] of options){const opt=document.createElement('option');opt.value=v;opt.textContent=t;select.append(opt)}field.append(label,select)
+  }
+  $('items').append(field);
+  const label=document.createElement('label'),area=document.createElement('textarea');area.id='reflection'+(p+1);area.dataset.pillar=keys[p];area.maxLength=1000;area.rows=3;label.htmlFor=area.id;label.textContent=approved?title+': '+approvedInstrument.groups[p].reflection:'Synthetic reflection '+(p+1);$('reflectionItems').append(label,area);
+ }
+ updateProgress();
+}
+function resetParticipant(){verified=null;$('questions').hidden=true;$('questions').reset();updateProgress()}
+function updateProgress(){const n=Array.from($('items').querySelectorAll('select')).filter(s=>s.value!=='').length;$('progress').value=n;$('progressText').textContent=n+' of 42'}
+$('items').addEventListener('change',updateProgress);for(const id of ['participantKey','participantAssessment','token'])$(id).addEventListener('input',resetParticipant);
+$('inspect').addEventListener('click',async()=>{resetParticipant();const request={assessmentId:val('participantAssessment'),token:val('token')},key=val('participantKey');try{const d=await api('/participant',key,{action:'inspect',...request});if(key!==val('participantKey')||request.assessmentId!==val('participantAssessment')||request.token!==val('token'))return;renderInstrument(d.instrumentVersion);verified={key,...request,instrumentVersion:d.instrumentVersion,revision:d.revision||0};if(d.draft){const fields=Array.from($('items').querySelectorAll('select'));d.draft.answers.forEach((v,i)=>fields[i].value=v===null?'na':String(v));d.draft.reflections.forEach((v,i)=>$('reflection'+(i+1)).value=v);$('consent').checked=true;updateProgress()}$('questions').hidden=false;status('participantStatus',d.draft?'Saved draft restored.':'Verified '+d.perspective+' invitation.')}catch(e){status('participantStatus',e.message)}});
+let busy=false;
+async function persist(action){
+ if(!verified||busy)return;
+ const snapshot=verified,answers=Array.from($('items').querySelectorAll('select'),s=>s.value==='na'?null:s.value===''?'':Number(s.value)),reflections=Array.from({length:7},(_,i)=>$('reflection'+(i+1)).value);
+ busy=true;$('saveDraft').disabled=true;$('submitAssessment').disabled=true;
+ try{
+  const d=await api('/participant',snapshot.key,{action,assessmentId:snapshot.assessmentId,token:snapshot.token,consent:$('consent').checked,instrumentVersion:snapshot.instrumentVersion,answers,reflections,revision:snapshot.revision});
+  if(verified!==snapshot)return;
+  if(action==='save'){verified.revision=d.revision;status('participantStatus','Draft saved. You can return with your invitation.');}
+  else{resetParticipant();$('token').value='';status('participantStatus','Assessment submitted. To withdraw before closing, reopen your invitation link.');}
+ }catch(e){if(verified===snapshot)status('participantStatus',e.message+' If another session saved changes, verify your invitation again.');}
+ finally{busy=false;$('saveDraft').disabled=false;$('submitAssessment').disabled=false;}
+}
+$('withdraw').addEventListener('click',async()=>{
+ const key=val('participantKey'),assessmentId=val('participantAssessment'),token=val('token');
+ if(busy||!token||!confirm('Permanently withdraw from this open assessment and delete your draft or submitted responses?'))return;
+ busy=true;
+ try{
+  await api('/participant',key,{action:'withdraw',assessmentId,token});
+  if(key!==val('participantKey')||assessmentId!==val('participantAssessment')||token!==val('token'))return;
+  resetParticipant();$('token').value='';status('participantStatus','You withdrew from this assessment.');
+ }catch(e){if(key===val('participantKey')&&assessmentId===val('participantAssessment')&&token===val('token'))status('participantStatus',e.message);}
+ finally{busy=false;}
+});
+$('saveDraft').addEventListener('click',()=>persist('save'));
+$('questions').addEventListener('submit',e=>{e.preventDefault();persist('submit')});
+$('print').addEventListener('click',()=>window.print());
+function loadInvitationLink(){
+ const match=/^#invite=([0-9a-f-]{36})\.([0-9a-f]{64})$/i.exec(location.hash);
+ if(!match)return;
+ history.replaceState(null,'',location.pathname+location.search);
+ resetParticipant();
+ $('participantAssessment').value=match[1];$('token').value=match[2];
+ status('participantStatus','Invitation loaded. Verify to continue.');
+}
+loadInvitationLink();
+window.addEventListener('hashchange',loadInvitationLink);
+function selectOrganization(id){$('tenant').value=id;$('tenant').dispatchEvent(new Event('input',{bubbles:true}));$('assessment').value='';}
+function loadOrganizations(ids){$('organization').replaceChildren(...ids.map((id,i)=>new Option('Demo organization '+(i+1),id)));selectOrganization(ids[0]||'');$('admin').hidden=ids.length===0;if(ids.length)admin('list');}
+$('organization').addEventListener('change',()=>{selectOrganization($('organization').value);admin('list');});
+function clearFounder(){founderGeneration++;founderToken=null;founderExpiry=0;adminGeneration++;clearInviteLink();resetPlan();resetParticipant();$('admin').hidden=true;$('organization').replaceChildren();$('participant').hidden=true;$('results').hidden=true;$('reportBody').replaceChildren();resetInventory();for(const id of ['tenant','assessment','assessmentTitle','person','inviteId','participantAssessment','token','password'])$(id).value='';status('adminStatus','');status('participantStatus','');$('loginForm').hidden=false;$('signOut').hidden=true;}
+async function officialLogout(token){const r=await fetch(authConfig.origin+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:authConfig.publishableKey,Authorization:'Bearer '+token},cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});return r.status===204;}
+function holdLogin(message){loginBlocked=true;$('signIn').disabled=true;$('admin').hidden=true;$('participant').hidden=true;status('loginStatus',message);}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(loginBlocked||founderToken)return;const generation=++founderGeneration;$('signIn').disabled=true;const email=$('email').value.trim();let password=$('password').value,receivedToken=null,dispatched=false;$('password').value='';
+try{dispatched=true;const response=await fetch(authConfig.origin+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:authConfig.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({email,password}),cache:'no-store',redirect:'error',referrerPolicy:'no-referrer'});password='';
+if(!response.ok){if(response.status>=500)holdLogin('Sign-in outcome uncertain. Stop and contact the release operator.');else status('loginStatus','Sign-in unavailable.');return;}
+const result=await response.json();if(typeof result.access_token!=='string'||!result.access_token){holdLogin('Sign-in outcome uncertain. Stop and contact the release operator.');return;}receivedToken=result.access_token;const expires=result.expires_at;delete result.access_token;delete result.refresh_token;if(!Number.isFinite(expires))throw Error('Sign-in expiry unavailable');
+await api('/session',receivedToken,{});const data=await api('/admin',receivedToken,{action:'organizations'});
+if(!Array.isArray(data.organizations)||!data.organizations.length||generation!==founderGeneration)throw Error('Founder access unavailable');
+founderToken=receivedToken;founderExpiry=expires;receivedToken=null;$('loginForm').hidden=true;$('signOut').hidden=false;loadOrganizations(data.organizations);$('participant').hidden=true;status('loginStatus','Signed in to the private founder preview. Session is memory-only and expires; sign out when finished.');
+}catch{password='';if(receivedToken){let ended=false;try{ended=await officialLogout(receivedToken);}catch{}if(ended)holdLogin('Founder access unavailable. Session signed out; contact the release operator.');else{founderToken=receivedToken;$('signOut').hidden=false;holdLogin('Access unavailable. Logout not confirmed; use Sign out with the current session, then contact the release operator.');}receivedToken=null;}else if(dispatched)holdLogin('Sign-in outcome uncertain. Stop and contact the release operator.');else status('loginStatus','Sign-in unavailable.');}finally{password='';$('signIn').disabled=loginBlocked;}});
+$('signOut').addEventListener('click',async()=>{const token=founderToken;$('signOut').disabled=true;try{if(!token||!await officialLogout(token)){holdLogin('Official sign-out not confirmed. Contact the release operator.');return;}clearFounder();status('loginStatus','Signed out.');}catch{holdLogin('Official sign-out not confirmed. Contact the release operator.');}finally{$('signOut').disabled=false;if(loginBlocked){$('admin').hidden=true;$('participant').hidden=true;}}});
+</script></body></html>
