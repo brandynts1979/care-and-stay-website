@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stay Culture: Burnout &amp; Recovery | Care &amp; Stay</title>
+<meta name="description" content="Compare leadership expectations with staff experience. Explore a 60-day example of improving break coverage in care settings and restaurants.">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.eyebrow{color:#77532a}.intro{padding:64px 0;background:var(--cream)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+h1{font-size:clamp(2.8rem,5.4vw,4.6rem)}.lead{font-size:1.16rem}.report{background:#fff;border:1px solid var(--line);padding:clamp(22px,3vw,38px);border-radius:14px;box-shadow:0 14px 38px #164f4d0e}
+.report h2{font-size:1.8rem}.row{display:flex;justify-content:space-between;gap:8px;color:var(--ink);font-weight:600}.track{background:var(--mint);height:11px;margin:5px 0 17px;border-radius:6px}.track span{display:block;height:100%;border-radius:6px;background:var(--teal)}
+.fineprint{font-size:.89rem;line-height:1.55;margin:10px 0 0}.guide{padding:60px 26px;scroll-margin-top:68px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:24px}.steps article{padding-top:20px;border-top:2px solid var(--line)}.steps h3{font-size:1.65rem}
+.switch{display:flex;gap:10px;flex-wrap:wrap}.switch button{font:inherit;font-weight:600;color:var(--teal);border:1px solid var(--teal);background:white;border-radius:24px;padding:7px 17px;cursor:pointer}.switch [aria-pressed=true]{background:var(--teal);color:white}
+.access{background:var(--mint);padding:48px 0}.access h2{font-size:2rem}.access p{max-width:740px}.nav a:last-child{font-weight:600}a:focus-visible,button:focus-visible{outline:3px solid #a77d40;outline-offset:4px}
+@media(max-width:820px){.layout,.steps{grid-template-columns:1fr;gap:22px}.intro{padding:36px 0}.guide{padding-block:38px}.nav .brand small{display:none}.nav{min-height:68px;gap:8px}.nav .brand span{font-size:22px}.nav a:last-child{font-size:13px}.container{padding-inline:18px}.row{font-size:.92rem}}
+</style></head>
+<body><header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="/"><span>Care <em>&amp;</em> Stay</span><small>Care for people. Culture for staying.</small></a><a href="/client-portal/">Client Portal</a></nav></header>
+<main><div class="intro"><div class="container layout"><div>
+<p class="eyebrow">Stay Culture · Team assessment</p>
+<h1>Burnout &amp; Recovery</h1>
+<p class="lead">When a break is on the schedule, can someone actually step in?</p>
+<p>Staff describe what happens during a shift. Leaders estimate how often support is available. Comparing the two helps teams choose one working condition to improve and check whether the change lasts.</p>
+<a class="button" href="#walkthrough">Explore a sample plan</a> <a class="button secondary" href="#access">I have an invitation</a>
+</div><section class="report" aria-labelledby="example"><p class="eyebrow">Fictional example · Break coverage</p>
+<h2 id="example">“I could take a scheduled break with someone covering my work.”</h2>
+<p>Share who answered “always” or “often”</p>
+<div class="row">Leader estimate <strong>80%</strong></div><div class="track" aria-hidden="true"><span style="width:80%;background:#a77d40"></span></div>
+<div class="row">Staff at baseline <strong>50%</strong></div><div class="track" aria-hidden="true"><span style="width:50%"></span></div>
+<div class="row">Staff at day 60 <strong>60%</strong></div><div class="track" aria-hidden="true"><span style="width:60%"></span></div>
+<p class="fineprint">Staff reported a 10 percentage point improvement. Four in ten still lacked consistent coverage.</p></section></div></div>
+<section class="guide container" id="walkthrough"><p class="eyebrow">A 60-day plan</p><h2>Who covers the next break?</h2>
+<p>Choose a setting to see how the same finding can lead to different decisions.</p>
+<div class="switch" aria-label="Work setting" role="group"><button type="button" aria-pressed="true">Care center</button><button type="button" aria-pressed="false">Restaurant</button></div>
+<div class="steps" aria-live="polite" aria-atomic="true">
+<article><span class="eyebrow">Baseline</span><h3>Find the gap</h3><p>The charge nurse asks which breaks are hardest to cover. Aides point to the stretch between breakfast and morning rounds.</p></article>
+<article><span class="eyebrow">Day 30</span><h3>Try a change</h3><p>At each huddle, the charge nurse names a relief partner for each aide. The team reviews missed breaks weekly and shares what changed.</p></article>
+<article><span class="eyebrow">Day 60</span><h3>Check again</h3><p>Coverage has improved, but staff still miss breaks on weekends. The scheduler adds a weekend relief rotation and sets a date to review it.</p></article></div>
+<h3>What leaders can see</h3><p>Leaders see reviewed group results. Individual answers stay out of their reports. The pilot withholds results with fewer than ten eligible answers and applies additional checks when a small group could be identifiable.</p>
+</section>
+<section class="access" id="access"><div class="container"><p class="eyebrow">Private pilot · Invitation only</p><h2>Already invited?</h2>
+<p>Open the original invitation from Care &amp; Stay to reach your private workspace. Staff participants should use the assessment link and instructions provided for their location.</p>
+<p>This public example uses fictional data. Enrollment is closed. For a guided demonstration or help with an invitation, email us without including passwords, verification codes or staff information.</p>
+<a class="button" href="mailto:hello@mycareandstay.com?subject=Burnout%20and%20Recovery%20inquiry">Contact Care &amp; Stay</a></div></section></main>
+<script>
+const buttons=document.querySelectorAll('.switch button'), notes=document.querySelectorAll('.steps article p');
+const plans=[Array.from(notes,n=>n.textContent),[
+'The shift lead asks when breaks fall through. Crew members describe a lunch rush that leaves nobody available to cover the drive-through.',
+'The manager trains a second person on the drive-through and assigns a backup before lunch. The crew reviews the plan after each Friday rush.',
+'More crew members can take breaks, but late orders still delay them. The manager adjusts the shift overlap and asks the crew to review it in two weeks.'
+]];
+buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+notes.forEach((p,i)=>p.textContent=plans[index][i]);
+}));
+</script></body></html>
