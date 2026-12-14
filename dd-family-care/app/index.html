@@ -383,6 +383,11 @@ async function deleteDocStorage(path){
  if(!response.ok){const raw=await response.text();throw Error('Document deletion error: '+response.status+' '+raw.slice(0,150));}
  return response;
 }
+function documentDownloadName(title,path){
+ const name=(title||'document').replace(/[\/\\\x00-\x1f\x7f]/g,'_').trim()||'document';
+ const extension=/\.(pdf|png|jpe?g)$/i.exec(path)?.[0];
+ return extension&&!name.toLowerCase().endsWith(extension.toLowerCase())?name+extension:name;
+}
 async function loadDocuments(){
  const [profiles,docs]=await Promise.all([
   request('/rest/v1/dd_people?select=id,owner_id,display_name&order=created_at.desc'),
@@ -403,7 +408,7 @@ async function loadDocuments(){
    const res=await docStorage(d.file_path);
    const blob=await res.blob();
    const u=window.URL.createObjectURL(blob),link=document.createElement('a');
-   link.href=u;link.download=d.document_name;document.body.append(link);link.click();link.remove();
+   link.href=u;link.download=documentDownloadName(d.document_name,d.file_path);document.body.append(link);link.click();link.remove();
    setTimeout(()=>window.URL.revokeObjectURL(u),30000);
    notify('Document downloaded.');
   }));
